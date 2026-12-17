@@ -1,69 +1,58 @@
-import Image from "next/image";
+const colorSwatches = [
+  { name: "paper", hex: "#FAF9F5", className: "bg-paper border border-line" },
+  { name: "surface", hex: "#FFFFFF", className: "bg-surface border border-line" },
+  { name: "forest", hex: "#213F33", className: "bg-forest" },
+  { name: "accent", hex: "#3F6653", className: "bg-accent" },
+  { name: "hover", hex: "#2C4B3B", className: "bg-hover" },
+  { name: "soft", hex: "#E3ECE5", className: "bg-soft" },
+  { name: "butter", hex: "#F5E6AB", className: "bg-butter" },
+  { name: "ink", hex: "#1D3028", className: "bg-ink" },
+  { name: "muted", hex: "#53635B", className: "bg-muted" },
+  { name: "line", hex: "#CCD4C9", className: "bg-line" },
+  { name: "border", hex: "#748578", className: "bg-border" },
+  { name: "danger", hex: "#943D35", className: "bg-danger" },
+  { name: "dangerSoft", hex: "#FAECE9", className: "bg-danger-soft" },
+  { name: "focus", hex: "#376F9F", className: "bg-focus" },
+] as const;
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="mx-auto w-full max-w-[1248px] px-5 py-10 md:px-8 lg:px-0 lg:py-14">
+      <header className="flex items-baseline justify-between border-b border-line pb-6">
+        <span className="font-display text-[35px] font-extrabold leading-[44px] tracking-[-0.05em] text-ink">
+          frendich.
+        </span>
+        <span className="text-[13px] font-medium text-muted">
+          Commit 03 · Design Tokens &amp; Typography
+        </span>
+      </header>
+
+      <section className="mt-10 rounded-feature bg-forest p-7 text-on-dark md:p-11">
+        <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-on-dark-muted">
+          Daily Question
+        </p>
+        <h1 className="mt-4 max-w-[16ch] font-serif text-[42px] leading-[1.05] tracking-[-0.02em] md:text-[72px] md:leading-[74px]">
+          What does your ideal Sunday look like?
+        </h1>
+        <p className="mt-6 text-[14px] leading-[21px] text-on-dark-muted">
+          Bosnian diacritics check: Harun Bilić · č ć đ š ž · Č Ć Đ Š Ž
+        </p>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="font-display text-[19px] font-bold leading-[26px] tracking-[-0.02em] text-ink">
+          Color tokens
+        </h2>
+        <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4 md:grid-cols-7">
+          {colorSwatches.map((swatch) => (
+            <div key={swatch.name} className="space-y-1.5">
+              <div className={`h-11 w-full rounded-field ${swatch.className}`} />
+              <p className="text-[14px] font-semibold text-ink">{swatch.name}</p>
+              <p className="text-[12px] text-muted">{swatch.hex}</p>
+            </div>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+    </main>
   );
 }

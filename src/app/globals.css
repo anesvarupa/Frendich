@@ -1,26 +1,120 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Core palette from Figma Foundations */
+  --fr-bg: #faf9f5;
+  --fr-surface: #ffffff;
+  --fr-forest: #213f33;
+  --fr-accent: #3f6653;
+  --fr-hover: #2c4b3b;
+  --fr-soft: #e3ece5;
+  --fr-butter: #f5e6ab;
+  --fr-ink: #1d3028;
+  --fr-muted: #53635b;
+  --fr-line: #ccd4c9;
+  --fr-border: #748578;
+  --fr-danger: #943d35;
+  --fr-danger-soft: #faece9;
+  --fr-focus: #376f9f;
+
+  /* On-dark & surface tints */
+  --fr-on-dark: #fffdf2;
+  --fr-on-dark-muted: #dfe9db;
+  --fr-glass: #faf9f5eb;
+  --fr-sage: #d9e4cf;
+  --fr-clay: #eedbca;
+  --fr-blush: #f1dbd6;
+
+  /* Radii */
+  --fr-radius-field: 12px;
+  --fr-radius-surface: 16px;
+  --fr-radius-feature: 20px;
+  --fr-radius-pill: 999px;
+
+  /* Spacing scale (px) */
+  --fr-space-4: 4px;
+  --fr-space-8: 8px;
+  --fr-space-12: 12px;
+  --fr-space-16: 16px;
+  --fr-space-20: 20px;
+  --fr-space-24: 24px;
+  --fr-space-28: 28px;
+  --fr-space-32: 32px;
+  --fr-space-40: 40px;
+  --fr-space-44: 44px;
+  --fr-space-48: 48px;
+  --fr-space-56: 56px;
+  --fr-space-64: 64px;
+  --fr-space-72: 72px;
+  --fr-space-80: 80px;
+  --fr-space-96: 96px;
+
+  /* Glass navigation effect */
+  --fr-shadow-nav: 0 3px 12px rgba(28, 48, 38, 0.08);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-paper: var(--fr-bg);
+  --color-surface: var(--fr-surface);
+  --color-forest: var(--fr-forest);
+  --color-accent: var(--fr-accent);
+  --color-hover: var(--fr-hover);
+  --color-soft: var(--fr-soft);
+  --color-butter: var(--fr-butter);
+  --color-ink: var(--fr-ink);
+  --color-muted: var(--fr-muted);
+  --color-line: var(--fr-line);
+  --color-border: var(--fr-border);
+  --color-danger: var(--fr-danger);
+  --color-danger-soft: var(--fr-danger-soft);
+  --color-focus: var(--fr-focus);
+  --color-on-dark: var(--fr-on-dark);
+  --color-on-dark-muted: var(--fr-on-dark-muted);
+  --color-sage: var(--fr-sage);
+  --color-clay: var(--fr-clay);
+  --color-blush: var(--fr-blush);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-display: var(--font-manrope), system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+
+  --radius-field: var(--fr-radius-field);
+  --radius-surface: var(--fr-radius-surface);
+  --radius-feature: var(--fr-radius-feature);
+  --radius-pill: var(--fr-radius-pill);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--fr-bg);
+  color: var(--fr-ink);
+  font-family: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+.fr-glass-nav {
+  background-color: var(--fr-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--fr-shadow-nav);
+}
+
+.fr-focus-paper:focus-visible {
+  outline: 2px solid var(--fr-focus);
+  outline-offset: 2px;
+}
+
+.fr-focus-forest:focus-visible {
+  outline: 2px solid var(--fr-on-dark);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 2px var(--fr-forest);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
