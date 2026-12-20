@@ -1,0 +1,50 @@
+import { Sun } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Surface } from "@/components/ui";
+
+export default function AuthLayout({ children }: LayoutProps<"/">) {
+  return (
+    <div className="flex min-h-screen flex-col bg-paper text-ink">
+      <header className="border-b border-line bg-paper">
+        <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center px-5 md:h-[92px] md:px-8 xl:px-24">
+          <Link
+            href="/sign-in"
+            className="fr-focus-paper inline-flex min-h-[44px] items-center rounded-field font-display text-[30px] font-extrabold leading-none tracking-[-0.05em] text-ink md:text-[35px]"
+          >
+            frendich.
+          </Link>
+        </div>
+      </header>
+
+      <main className="mx-auto grid w-full max-w-[1440px] flex-1 items-start gap-12 px-5 py-10 md:px-8 md:py-16 lg:grid-cols-[minmax(0,460px)_minmax(0,560px)] lg:justify-between xl:px-24">
+        <div className="w-full">{children}</div>
+
+        <aside aria-label="Today's question preview" className="hidden lg:block">
+          <Surface tone="forest" radius="feature" className="overflow-hidden">
+            <div className="relative aspect-[574/330] w-full">
+              <Image
+                src="/art/monet-bennecourt.png"
+                alt="Claude Monet, On the Bank of the Seine, Bennecourt (1868)"
+                fill
+                priority
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover"
+              />
+            </div>
+
+            <div className="space-y-3 p-7">
+              <p className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-on-dark-muted">
+                <Sun aria-hidden="true" className="h-4 w-4" strokeWidth={1.9} />
+                <span>Today&apos;s question</span>
+              </p>
+              <p className="font-serif text-[34px] leading-[1.12] tracking-[-0.015em] text-on-dark">
+                What does your ideal Sunday look like?
+              </p>
+            </div>
+          </Surface>
+        </aside>
+      </main>
+    </div>
+  );
+}
