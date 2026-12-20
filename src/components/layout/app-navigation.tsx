@@ -3,7 +3,7 @@
 import { CircleUserRound, Inbox, Sun, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Avatar } from "@/components/ui";
+import { Avatar, type AvatarTone } from "@/components/ui";
 import { cn } from "@/lib/cn";
 import {
   APP_NAV_ITEMS,
@@ -21,11 +21,13 @@ const iconMap: Record<NavIconKey, typeof Sun> = {
 export interface AppNavigationProps {
   userName: string;
   userFullName?: string;
+  userTone?: AvatarTone;
 }
 
 export function AppNavigation({
   userName,
   userFullName,
+  userTone = "sage",
 }: AppNavigationProps) {
   const pathname = usePathname();
 
@@ -71,7 +73,7 @@ export function AppNavigation({
             href="/profile"
             className="fr-focus-paper inline-flex min-h-[44px] items-center gap-2.5 rounded-pill pr-1 text-[15px] font-semibold text-ink hover:opacity-85 transition-opacity"
           >
-            <Avatar name={userFullName ?? userName} tone="sage" size="md" />
+            <Avatar name={userFullName ?? userName} tone={userTone} size="md" />
             <span className="max-w-[120px] truncate">{userName}</span>
           </Link>
         </div>

@@ -1,4 +1,49 @@
+import { Suspense, type ReactNode } from "react";
 import { AppNavigation } from "@/components/layout/app-navigation";
+import { getFirstName } from "@/domain/auth";
+import { requireCurrentUser } from "@/lib/session";
+
+async function AuthenticatedAppShell({ children }: { children: ReactNode }) {
+  const currentUser = await requireCurrentUser();
+
+  return (
+    <>
+      <AppNavigation
+        userName={getFirstName(currentUser.name)}
+        userFullName={currentUser.name}
+        userTone={currentUser.avatarTone}
+      />
+
+      <main
+        id="main-content"
+        className="mx-auto w-full max-w-[1440px] flex-1 px-5 pt-7 pb-28 md:px-8 md:pt-8 md:pb-14 xl:px-24"
+      >
+        {children}
+      </main>
+    </>
+  );
+}
+
+function AppShellFallback() {
+  return (
+    <>
+      <header className="border-b border-line bg-paper">
+        <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between px-5 md:h-[92px] md:px-8 xl:px-24">
+          <span className="font-display text-[30px] font-extrabold leading-none tracking-[-0.05em] text-ink md:text-[35px]">
+            frendich.
+          </span>
+          <div className="h-11 w-24 animate-pulse rounded-pill bg-soft" />
+        </div>
+      </header>
+      <main
+        id="main-content"
+        className="mx-auto w-full max-w-[1440px] flex-1 px-5 pt-7 pb-28 md:px-8 md:pt-8 md:pb-14 xl:px-24"
+      >
+        <div className="h-14 w-40 animate-pulse rounded-field bg-soft" />
+      </main>
+    </>
+  );
+}
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
@@ -10,14 +55,9 @@ export default function AppLayout({ children }: LayoutProps<"/">) {
         Skip to content
       </a>
 
-      <AppNavigation userName="Anes" userFullName="Anes Varupa" />
-
-      <main
-        id="main-content"
-        className="mx-auto w-full max-w-[1440px] flex-1 px-5 pt-7 pb-28 md:px-8 md:pt-8 md:pb-14 xl:px-24"
-      >
-        {children}
-      </main>
+      <Suspense fallback={<AppShellFallback />}>
+        <AuthenticatedAppShell>{children}</AuthenticatedAppShell>
+      </Suspense>
     </div>
   );
 }

@@ -5,6 +5,7 @@ import {
   LockKeyhole,
   Sun,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { Avatar, Button, Surface } from "@/components/ui";
 
@@ -53,10 +54,16 @@ export default function TodayPage() {
           </div>
         </div>
 
-        <div
-          aria-label="Artwork placeholder for today's daily question"
-          className="min-h-[180px] bg-gradient-to-br from-accent via-hover to-forest lg:min-h-[387px]"
-        />
+        <div className="relative min-h-[210px] lg:min-h-[387px]">
+          <Image
+            src="/art/monet-bennecourt.png"
+            alt="Claude Monet, On the Bank of the Seine, Bennecourt (1868)"
+            fill
+            priority
+            sizes="(min-width: 1024px) 574px, 100vw"
+            className="object-cover object-[center_35%]"
+          />
+        </div>
       </Surface>
 
       <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-12">
