@@ -52,7 +52,7 @@ export function DailyQuestionCard({
           </h2>
         </div>
 
-        <div className="mt-7 space-y-4 md:mt-8 md:space-y-5">
+        <div className="mt-7 flex flex-col items-start gap-4 md:mt-8 md:gap-5">
           {hasAnswered ? (
             <Link
               href="/today/shared"
