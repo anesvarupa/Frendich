@@ -2,6 +2,7 @@ import { ArrowRight, ArrowUpRight, CalendarDays } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { DailyQuestionCard } from "@/components/today/daily-question-card";
+import { TodayOfflineGuard } from "@/components/today/today-offline-guard";
 import { Avatar } from "@/components/ui";
 import { getFirstName } from "@/domain/auth";
 import { requireCurrentUser } from "@/lib/session";
@@ -17,7 +18,8 @@ async function TodayContent() {
   const hasFriends = data.friendCount > 0;
 
   return (
-    <div className="space-y-8 md:space-y-10">
+    <TodayOfflineGuard friendCode={currentUser.friendCode}>
+      <div className="space-y-8 md:space-y-10">
       <header className="flex flex-wrap items-baseline justify-between gap-3">
         <h1 className="font-serif text-[46px] leading-[1.08] tracking-[-0.02em] text-ink md:text-[60px] md:leading-[65px]">
           Today
@@ -191,7 +193,8 @@ async function TodayContent() {
           )}
         </section>
       </div>
-    </div>
+      </div>
+    </TodayOfflineGuard>
   );
 }
 
