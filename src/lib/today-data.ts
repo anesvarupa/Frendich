@@ -1,0 +1,284 @@
+import { and, asc, desc, eq, inArray, or } from "drizzle-orm";
+import type { AvatarTone } from "@/components/ui/avatar";
+import { getDb } from "@/db";
+import {
+  answers,
+  dailyQuestions,
+  friendships,
+  user as userTable,
+  type DailyQuestionRow,
+} from "@/db/schema";
+
+export const APP_TIMEZONE = "Europe/Sarajevo";
+
+export interface ActiveDailyQuestion {
+  id: string;
+  questionDate: string;
+  prompt: string;
+  artworkTitle: string;
+  artworkCredit: string;
+  artworkUrl: string;
+  opensAt: Date;
+  closesAt: Date;
+}
+
+export interface UserAnswerSummary {
+  id: string;
+  body: string;
+  createdAt: Date;
+}
+
+export interface CircleAnswerPreview {
+  id: string;
+  authorName: string;
+  authorTone: AvatarTone;
+  body: string;
+  createdAt: Date;
+}
+
+export interface IncomingRequestPreview {
+  friendshipId: string;
+  requesterName: string;
+  requesterTone: AvatarTone;
+}
+
+export interface TodayDashboardData {
+  question: ActiveDailyQuestion;
+  myAnswer: UserAnswerSummary | null;
+  friendCount: number;
+  latestCircleAnswer: CircleAnswerPreview | null;
+  pendingRequest: IncomingRequestPreview | null;
+  pendingRequestCount: number;
+  formattedDate: string;
+}
+
+export function getSarajevoIsoDate(date: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: APP_TIMEZONE,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
+}
+
+export function formatSarajevoDateLabel(date: Date = new Date()): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: APP_TIMEZONE,
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+  }).format(date);
+}
+
+export function formatSarajevoTimeLabel(date: Date): string {
+  return new Intl.DateTimeFormat("en-GB", {
+    timeZone: APP_TIMEZONE,
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).format(date);
+}
+
+export function selectActiveQuestion(
+  allQuestions: readonly DailyQuestionRow[],
+  todayIso: string,
+  now: Date = new Date()
+): ActiveDailyQuestion | null {
+  if (allQuestions.length === 0) {
+    return null;
+  }
+
+  const exactMatch = allQuestions.find((q) => q.questionDate === todayIso);
+  if (exactMatch) {
+    return {
+      id: exactMatch.id,
+      questionDate: exactMatch.questionDate,
+      prompt: exactMatch.prompt,
+      artworkTitle: exactMatch.artworkTitle,
+      artworkCredit: exactMatch.artworkCredit,
+      artworkUrl: exactMatch.artworkUrl ?? "/art/monet-bennecourt.png",
+      opensAt: exactMatch.opensAt,
+      closesAt: exactMatch.closesAt,
+    };
+  }
+
+  // Deterministic rotation fallback so demo environments stay active beyond the initial seeded week.
+  const dayNumber = Math.floor(now.getTime() / 86_400_000);
+  const picked = allQuestions[Math.abs(dayNumber) % allQuestions.length];
+  if (!picked) {
+    return null;
+  }
+
+  const endOfToday = new Date(
+    Date.UTC(
+      now.getUTCFullYear(),
+      now.getUTCMonth(),
+      now.getUTCDate(),
+      23,
+      59,
+      59,
+      999
+    )
+  );
+
+  return {
+    id: picked.id,
+    questionDate: todayIso,
+    prompt: picked.prompt,
+    artworkTitle: picked.artworkTitle,
+    artworkCredit: picked.artworkCredit,
+    artworkUrl: picked.artworkUrl ?? "/art/monet-bennecourt.png",
+    opensAt: picked.opensAt,
+    closesAt: endOfToday,
+  };
+}
+
+export async function getActiveDailyQuestion(
+  now: Date = new Date()
+): Promise<ActiveDailyQuestion> {
+  const db = getDb();
+  const todayIso = getSarajevoIsoDate(now);
+
+  const allQuestions = await db
+    .select()
+    .from(dailyQuestions)
+    .orderBy(asc(dailyQuestions.questionDate));
+
+  const selected = selectActiveQuestion(allQuestions, todayIso, now);
+  if (selected) {
+    return selected;
+  }
+
+  // Safe default if the database has not been seeded yet.
+  const endOfToday = new Date(
+    Date.UTC(
+      now.getUTCFullYear(),
+      now.getUTCMonth(),
+      now.getUTCDate(),
+      23,
+      59,
+      59,
+      999
+    )
+  );
+
+  return {
+    id: "q_sunday_ideal",
+    questionDate: todayIso,
+    prompt: "What does your ideal Sunday look like?",
+    artworkTitle: "On the Bank of the Seine, Bennecourt",
+    artworkCredit:
+      "Claude Monet, 1868. The Art Institute of Chicago, Potter Palmer Collection, 1922.427.",
+    artworkUrl: "/art/monet-bennecourt.png",
+    opensAt: now,
+    closesAt: endOfToday,
+  };
+}
+
+export async function getTodayDashboardData(
+  userId: string
+): Promise<TodayDashboardData> {
+  const db = getDb();
+  const now = new Date();
+  const question = await getActiveDailyQuestion(now);
+
+  const [myAnswerRows, userFriendships] = await Promise.all([
+    db
+      .select({
+        id: answers.id,
+        body: answers.body,
+        createdAt: answers.createdAt,
+      })
+      .from(answers)
+      .where(
+        and(eq(answers.userId, userId), eq(answers.questionId, question.id))
+      )
+      .limit(1),
+    db
+      .select({
+        id: friendships.id,
+        requesterId: friendships.requesterId,
+        addresseeId: friendships.addresseeId,
+        status: friendships.status,
+      })
+      .from(friendships)
+      .where(
+        or(
+          eq(friendships.requesterId, userId),
+          eq(friendships.addresseeId, userId)
+        )
+      ),
+  ]);
+
+  const acceptedFriendIds = userFriendships
+    .filter((edge) => edge.status === "accepted")
+    .map((edge) =>
+      edge.requesterId === userId ? edge.addresseeId : edge.requesterId
+    );
+
+  const incomingPending = userFriendships.filter(
+    (edge) => edge.status === "pending" && edge.addresseeId === userId
+  );
+
+  const [circleAnswerRows, pendingRequesterRows] = await Promise.all([
+    acceptedFriendIds.length > 0
+      ? db
+          .select({
+            id: answers.id,
+            body: answers.body,
+            createdAt: answers.createdAt,
+            authorName: userTable.name,
+            authorTone: userTable.avatarTone,
+          })
+          .from(answers)
+          .innerJoin(userTable, eq(answers.userId, userTable.id))
+          .where(
+            and(
+              eq(answers.questionId, question.id),
+              inArray(answers.userId, acceptedFriendIds)
+            )
+          )
+          .orderBy(desc(answers.createdAt))
+          .limit(1)
+      : Promise.resolve([]),
+    incomingPending.length > 0 && incomingPending[0]
+      ? db
+          .select({
+            name: userTable.name,
+            avatarTone: userTable.avatarTone,
+          })
+          .from(userTable)
+          .where(eq(userTable.id, incomingPending[0].requesterId))
+          .limit(1)
+      : Promise.resolve([]),
+  ]);
+
+  const firstCircle = circleAnswerRows[0] ?? null;
+  const firstPending = incomingPending[0];
+  const firstRequester = pendingRequesterRows[0];
+
+  return {
+    question,
+    myAnswer: myAnswerRows[0] ?? null,
+    friendCount: acceptedFriendIds.length,
+    latestCircleAnswer: firstCircle
+      ? {
+          id: firstCircle.id,
+          authorName: firstCircle.authorName,
+          authorTone: firstCircle.authorTone,
+          body: firstCircle.body,
+          createdAt: firstCircle.createdAt,
+        }
+      : null,
+    pendingRequest:
+      firstPending && firstRequester
+        ? {
+            friendshipId: firstPending.id,
+            requesterName: firstRequester.name,
+            requesterTone: firstRequester.avatarTone,
+          }
+        : null,
+    pendingRequestCount: incomingPending.length,
+    formattedDate: formatSarajevoDateLabel(now),
+  };
+}
