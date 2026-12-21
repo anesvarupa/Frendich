@@ -73,7 +73,7 @@ async function TodayContent() {
                 here.
               </p>
               <Link
-                href="/friends"
+                href="/friends/find"
                 className="fr-focus-paper inline-flex min-h-[44px] items-center gap-1.5 rounded-field text-[15px] font-semibold text-accent hover:text-hover"
               >
                 <span>Find your first friend</span>
