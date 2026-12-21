@@ -1,16 +1,97 @@
-import { Surface } from "@/components/ui";
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { Suspense } from "react";
+import { IncomingRequestsPanel } from "@/components/activity/incoming-requests-panel";
+import { CopyFriendIdButton } from "@/components/friends/copy-friend-id-button";
+import { Avatar, FriendIdCard } from "@/components/ui";
+import { getFriendsPageData } from "@/lib/friends-data";
+import { requireCurrentUser } from "@/lib/session";
 
-export default function ActivityPage() {
+async function ActivityContent() {
+  const currentUser = await requireCurrentUser();
+  const { acceptedFriends, incomingRequests } = await getFriendsPageData(
+    currentUser.id
+  );
+
   return (
-    <div className="space-y-6">
+    <div className="space-y-8 md:space-y-10">
       <h1 className="font-serif text-[46px] leading-[1.08] tracking-[-0.02em] text-ink md:text-[60px] md:leading-[65px]">
         Activity
       </h1>
-      <Surface tone="soft" className="p-6">
-        <p className="text-[15px] text-ink">
-          Incoming friend requests (accept &amp; decline) will be built in Milestone 5.
-        </p>
-      </Surface>
+
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,410px)] lg:gap-12">
+        <IncomingRequestsPanel requests={incomingRequests} />
+
+        <aside className="space-y-4">
+          {acceptedFriends.length > 0 ? (
+            <>
+              <div className="border-b border-line pb-3">
+                <h2 className="font-display text-[19px] font-bold leading-[26px] tracking-[-0.02em] text-ink">
+                  Your circle
+                </h2>
+              </div>
+
+              <ul className="divide-y divide-line">
+                {acceptedFriends.map((friend) => (
+                  <li
+                    key={friend.id}
+                    className="flex items-center gap-3.5 py-3.5 first:pt-1"
+                  >
+                    <Avatar
+                      name={friend.name}
+                      tone={friend.avatarTone}
+                      size="md"
+                    />
+                    <div className="min-w-0">
+                      <p className="truncate text-[15px] font-semibold leading-5 text-ink">
+                        {friend.name}
+                      </p>
+                      <p className="text-[13px] font-medium tracking-[0.02em] text-muted">
+                        {friend.friendCode}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <Link
+                href="/friends"
+                className="fr-focus-paper inline-flex min-h-[44px] items-center gap-1.5 rounded-field text-[15px] font-semibold text-accent hover:text-hover"
+              >
+                <span>View friends</span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="h-4 w-4"
+                  strokeWidth={2}
+                />
+              </Link>
+            </>
+          ) : (
+            <div className="space-y-3">
+              <FriendIdCard friendCode={currentUser.friendCode} tone="soft" />
+              <CopyFriendIdButton friendCode={currentUser.friendCode} />
+            </div>
+          )}
+        </aside>
+      </div>
     </div>
+  );
+}
+
+export default function ActivityPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="space-y-8 animate-pulse">
+          <div className="h-14 w-44 rounded-field bg-soft" />
+          <div className="grid gap-10 lg:grid-cols-[1.35fr_410px]">
+            <div className="h-48 rounded-surface bg-soft" />
+            <div className="h-44 rounded-surface bg-soft" />
+          </div>
+        </div>
+      }
+    >
+      <ActivityContent />
+    </Suspense>
   );
 }
