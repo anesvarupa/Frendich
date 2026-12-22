@@ -6,6 +6,13 @@ import { Surface } from "@/components/ui";
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="flex min-h-screen flex-col bg-paper text-ink">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-pill focus:bg-forest focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-on-dark"
+      >
+        Skip to content
+      </a>
+
       <header className="border-b border-line bg-paper">
         <div className="mx-auto flex h-[72px] w-full max-w-[1440px] items-center px-5 md:h-[92px] md:px-8 xl:px-24">
           <Link
@@ -17,7 +24,11 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         </div>
       </header>
 
-      <main className="mx-auto grid w-full max-w-[1440px] flex-1 items-start gap-12 px-5 py-10 md:px-8 md:py-16 lg:grid-cols-[minmax(0,460px)_minmax(0,560px)] lg:justify-between xl:px-24">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto grid w-full max-w-[1440px] flex-1 items-start gap-12 px-5 py-10 focus:outline-none md:px-8 md:py-16 lg:grid-cols-[minmax(0,460px)_minmax(0,560px)] lg:justify-between xl:px-24"
+      >
         <div className="w-full">{children}</div>
 
         <aside aria-label="Today's question preview" className="hidden lg:block">

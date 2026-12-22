@@ -91,7 +91,7 @@ export function RegisterForm() {
         Already have an account?{" "}
         <Link
           href="/sign-in"
-          className="fr-focus-paper rounded font-semibold text-accent hover:text-hover"
+          className="fr-focus-paper inline-flex min-h-[44px] items-center rounded font-semibold text-accent hover:text-hover"
         >
           Sign in
         </Link>

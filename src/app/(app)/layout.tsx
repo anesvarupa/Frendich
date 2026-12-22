@@ -16,7 +16,8 @@ async function AuthenticatedAppShell({ children }: { children: ReactNode }) {
 
       <main
         id="main-content"
-        className="mx-auto w-full max-w-[1440px] flex-1 px-5 pt-7 pb-28 md:px-8 md:pt-8 md:pb-14 xl:px-24"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-[1440px] flex-1 px-5 pt-7 pb-28 focus:outline-none md:px-8 md:pt-8 md:pb-14 xl:px-24"
       >
         {children}
       </main>

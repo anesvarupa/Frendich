@@ -71,10 +71,13 @@ export function AppNavigation({
 
           <Link
             href="/profile"
-            className="fr-focus-paper inline-flex min-h-[44px] items-center gap-2.5 rounded-pill pr-1 text-[15px] font-semibold text-ink hover:opacity-85 transition-opacity"
+            aria-label={`Open profile for ${userFullName ?? userName}`}
+            className="fr-focus-paper inline-flex min-h-[44px] min-w-0 items-center gap-2 rounded-pill pr-1 text-[15px] font-semibold text-ink hover:opacity-85 transition-opacity min-[360px]:gap-2.5"
           >
             <Avatar name={userFullName ?? userName} tone={userTone} size="md" />
-            <span className="max-w-[120px] truncate">{userName}</span>
+            <span className="max-w-[84px] truncate min-[360px]:max-w-[120px]">
+              {userName}
+            </span>
           </Link>
         </div>
       </header>

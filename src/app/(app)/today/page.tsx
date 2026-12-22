@@ -102,7 +102,7 @@ async function TodayContent() {
                   </p>
                 </div>
               </div>
-              <p className="font-serif text-[26px] leading-[31px] tracking-[-0.01em] text-ink">
+              <p className="font-serif text-[26px] leading-[31px] tracking-[-0.01em] text-ink whitespace-pre-wrap break-words">
                 {data.latestCircleAnswer.body}
               </p>
             </article>

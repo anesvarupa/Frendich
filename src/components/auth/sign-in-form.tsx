@@ -79,7 +79,7 @@ export function SignInForm() {
         New to Frendich?{" "}
         <Link
           href="/register"
-          className="fr-focus-paper rounded font-semibold text-accent hover:text-hover"
+          className="fr-focus-paper inline-flex min-h-[44px] items-center rounded font-semibold text-accent hover:text-hover"
         >
           Create an account
         </Link>

@@ -47,7 +47,7 @@ export function DailyQuestionCard({
             <span>Daily question</span>
           </p>
 
-          <h2 className="mt-4 max-w-[14ch] font-serif text-[38px] leading-[1.06] tracking-[-0.02em] text-on-dark min-[360px]:text-[42px] md:mt-5 md:text-[60px] md:leading-[64px] xl:text-[72px] xl:leading-[74px]">
+          <h2 className="mt-4 max-w-[14ch] break-words font-serif text-[36px] leading-[1.06] tracking-[-0.02em] text-on-dark min-[360px]:text-[42px] md:mt-5 md:text-[60px] md:leading-[64px] xl:text-[72px] xl:leading-[74px]">
             {question.prompt}
           </h2>
         </div>

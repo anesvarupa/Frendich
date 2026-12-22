@@ -84,10 +84,16 @@
   --radius-pill: var(--fr-radius-pill);
 }
 
+html {
+  overflow-x: clip;
+  scroll-padding-top: 108px;
+}
+
 body {
   background-color: var(--fr-bg);
   color: var(--fr-ink);
   font-family: var(--font-dm-sans), system-ui, sans-serif;
+  overflow-x: clip;
 }
 
 .fr-glass-nav {
