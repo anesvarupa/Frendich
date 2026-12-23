@@ -114,6 +114,20 @@ body {
   box-shadow: 0 0 0 2px var(--fr-forest);
 }
 
+@keyframes fr-delayed-skeleton {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fr-delayed-skeleton {
+  opacity: 0;
+  animation: fr-delayed-skeleton 200ms ease-out 160ms forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import { AppNavigation } from "@/components/layout/app-navigation";
+import { PageTransition } from "@/components/motion/page-transition";
 import { getFirstName } from "@/domain/auth";
 import { requireCurrentUser } from "@/lib/session";
 
@@ -19,7 +20,7 @@ async function AuthenticatedAppShell({ children }: { children: ReactNode }) {
         tabIndex={-1}
         className="mx-auto w-full max-w-[1440px] flex-1 px-5 pt-7 pb-28 focus:outline-none md:px-8 md:pt-8 md:pb-14 xl:px-24"
       >
-        {children}
+        <PageTransition>{children}</PageTransition>
       </main>
     </>
   );

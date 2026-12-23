@@ -47,7 +47,7 @@ export function Button({
       disabled={isDisabled}
       aria-busy={loading || undefined}
       className={cn(
-        "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill px-6 text-[15px] font-semibold leading-5 transition-colors cursor-pointer disabled:cursor-not-allowed",
+        "inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill px-6 text-[15px] font-semibold leading-5 transition-[background-color,color,border-color,transform] duration-150 ease-out enabled:active:scale-[0.96] cursor-pointer disabled:cursor-not-allowed",
         variantClasses[variant],
         className
       )}
