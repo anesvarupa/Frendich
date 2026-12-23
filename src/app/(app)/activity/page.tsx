@@ -87,17 +87,7 @@ async function ActivityContent() {
 
 export default function ActivityPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="fr-delayed-skeleton space-y-8">
-          <div className="h-14 w-44 rounded-field bg-soft/75" />
-          <div className="grid gap-10 lg:grid-cols-[1.35fr_410px]">
-            <div className="h-48 rounded-surface bg-soft/60" />
-            <div className="h-44 rounded-surface bg-soft/60" />
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={null}>
       <ActivityContent />
     </Suspense>
   );

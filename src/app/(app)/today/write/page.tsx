@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { RevealItem } from "@/components/motion/reveal";
 import { AnswerComposer } from "@/components/today/answer-composer";
 import { QuestionReferenceCard } from "@/components/today/question-reference-card";
 import { requireCurrentUser } from "@/lib/session";
@@ -15,13 +16,19 @@ async function WriteAnswerContent() {
 
   return (
     <div className="space-y-8">
-      <h1 className="font-serif text-[46px] leading-[1.08] tracking-[-0.02em] text-ink md:text-[60px] md:leading-[65px]">
-        Write an answer
-      </h1>
+      <RevealItem delay={0}>
+        <h1 className="font-serif text-[46px] leading-[1.08] tracking-[-0.02em] text-ink md:text-[60px] md:leading-[65px]">
+          Write an answer
+        </h1>
+      </RevealItem>
 
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,410px)_minmax(0,1fr)] lg:gap-12">
-        <QuestionReferenceCard question={data.question} />
-        <AnswerComposer questionId={data.question.id} />
+        <RevealItem delay={0.07}>
+          <QuestionReferenceCard question={data.question} />
+        </RevealItem>
+        <RevealItem delay={0.14}>
+          <AnswerComposer questionId={data.question.id} />
+        </RevealItem>
       </div>
     </div>
   );
@@ -29,17 +36,7 @@ async function WriteAnswerContent() {
 
 export default function WriteAnswerPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="space-y-8 animate-pulse">
-          <div className="h-14 w-64 rounded-field bg-soft" />
-          <div className="grid gap-8 lg:grid-cols-[410px_1fr]">
-            <div className="h-80 rounded-feature bg-soft" />
-            <div className="h-64 rounded-field bg-soft" />
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={null}>
       <WriteAnswerContent />
     </Suspense>
   );

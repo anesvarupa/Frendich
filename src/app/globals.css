@@ -117,47 +117,6 @@ body {
   box-shadow: 0 0 0 2px var(--fr-forest);
 }
 
-@keyframes fr-delayed-skeleton {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.fr-delayed-skeleton {
-  opacity: 0;
-  animation: fr-delayed-skeleton 200ms ease-out 160ms forwards;
-}
-
-@keyframes fr-shimmer-sweep {
-  from {
-    transform: translateX(-100%);
-  }
-  to {
-    transform: translateX(100%);
-  }
-}
-
-.fr-shimmer {
-  position: relative;
-  overflow: hidden;
-}
-
-.fr-shimmer::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 253, 242, 0.55) 50%,
-    transparent 100%
-  );
-  animation: fr-shimmer-sweep 1.25s linear infinite;
-}
-
 /* Directional arrow micro-interactions (gated to hover-capable pointers) */
 .fr-arrow-right,
 .fr-arrow-left,

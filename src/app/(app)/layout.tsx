@@ -34,15 +34,13 @@ function AppShellFallback() {
           <span className="font-display text-[30px] font-extrabold leading-none tracking-[-0.05em] text-ink md:text-[35px]">
             frendich.
           </span>
-          <div className="h-11 w-24 animate-pulse rounded-pill bg-soft" />
         </div>
       </header>
       <main
         id="main-content"
-        className="mx-auto w-full max-w-[1440px] flex-1 px-5 pt-7 pb-28 md:px-8 md:pt-8 md:pb-14 xl:px-24"
-      >
-        <div className="h-14 w-40 animate-pulse rounded-field bg-soft" />
-      </main>
+        tabIndex={-1}
+        className="mx-auto w-full max-w-[1440px] flex-1 px-5 pt-7 pb-28 focus:outline-none md:px-8 md:pt-8 md:pb-14 xl:px-24"
+      />
     </>
   );
 }

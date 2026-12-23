@@ -46,18 +46,9 @@ async function WelcomeContent() {
   );
 }
 
-function WelcomeFallback() {
-  return (
-    <div className="space-y-6 animate-pulse">
-      <div className="h-14 w-64 rounded-field bg-soft" />
-      <div className="h-36 w-full rounded-surface bg-soft" />
-    </div>
-  );
-}
-
 export default function WelcomePage() {
   return (
-    <Suspense fallback={<WelcomeFallback />}>
+    <Suspense fallback={null}>
       <WelcomeContent />
     </Suspense>
   );

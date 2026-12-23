@@ -205,22 +205,9 @@ async function TodayContent() {
   );
 }
 
-function TodayFallback() {
-  return (
-    <div className="fr-delayed-skeleton space-y-8">
-      <div className="h-14 w-40 rounded-field bg-soft/75" />
-      <div className="h-[387px] w-full rounded-feature bg-soft/60" />
-      <div className="grid gap-10 lg:grid-cols-[1.35fr_1fr]">
-        <div className="h-36 rounded-surface bg-soft/50" />
-        <div className="h-36 rounded-surface bg-soft/50" />
-      </div>
-    </div>
-  );
-}
-
 export default function TodayPage() {
   return (
-    <Suspense fallback={<TodayFallback />}>
+    <Suspense fallback={null}>
       <TodayContent />
     </Suspense>
   );

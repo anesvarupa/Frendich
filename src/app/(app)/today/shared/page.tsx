@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { RevealItem } from "@/components/motion/reveal";
 import { ClearDraftOnMount } from "@/components/today/clear-draft-on-mount";
 import { QuestionReferenceCard } from "@/components/today/question-reference-card";
 import { Avatar } from "@/components/ui";
@@ -23,12 +24,14 @@ async function AnswerSharedContent() {
     <div className="space-y-8">
       <ClearDraftOnMount questionId={data.question.id} />
 
-      <h1 className="font-serif text-[46px] leading-[1.08] tracking-[-0.02em] text-ink md:text-[60px] md:leading-[65px]">
-        Answer shared
-      </h1>
+      <RevealItem delay={0}>
+        <h1 className="font-serif text-[46px] leading-[1.08] tracking-[-0.02em] text-ink md:text-[60px] md:leading-[65px]">
+          Answer shared
+        </h1>
+      </RevealItem>
 
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,410px)] lg:gap-12">
-        <div className="space-y-6">
+        <RevealItem delay={0.07} className="space-y-6">
           <div className="border-b border-line pb-4">
             <p className="inline-flex items-center gap-2 text-[14px] font-semibold text-accent">
               <CheckCircle2
@@ -82,9 +85,11 @@ async function AnswerSharedContent() {
               Back to Today
             </Link>
           </div>
-        </div>
+        </RevealItem>
 
-        <QuestionReferenceCard question={data.question} />
+        <RevealItem delay={0.14}>
+          <QuestionReferenceCard question={data.question} />
+        </RevealItem>
       </div>
     </div>
   );
@@ -92,17 +97,7 @@ async function AnswerSharedContent() {
 
 export default function AnswerSharedPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="space-y-8 animate-pulse">
-          <div className="h-14 w-64 rounded-field bg-soft" />
-          <div className="grid gap-8 lg:grid-cols-[1fr_410px]">
-            <div className="h-56 rounded-surface bg-soft" />
-            <div className="h-80 rounded-feature bg-soft" />
-          </div>
-        </div>
-      }
-    >
+    <Suspense fallback={null}>
       <AnswerSharedContent />
     </Suspense>
   );
