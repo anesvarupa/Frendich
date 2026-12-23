@@ -51,6 +51,9 @@
 
   /* Glass navigation effect */
   --fr-shadow-nav: 0 3px 12px rgba(28, 48, 38, 0.08);
+
+  /* Motion curves */
+  --fr-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @theme inline {
@@ -126,6 +129,62 @@ body {
 .fr-delayed-skeleton {
   opacity: 0;
   animation: fr-delayed-skeleton 200ms ease-out 160ms forwards;
+}
+
+@keyframes fr-shimmer-sweep {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.fr-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.fr-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 253, 242, 0.55) 50%,
+    transparent 100%
+  );
+  animation: fr-shimmer-sweep 1.25s linear infinite;
+}
+
+/* Directional arrow micro-interactions (gated to hover-capable pointers) */
+.fr-arrow-right,
+.fr-arrow-left,
+.fr-arrow-up-right {
+  transition: transform 180ms var(--fr-ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group:hover .fr-arrow-right {
+    transform: translateX(3px);
+  }
+
+  .group:hover .fr-arrow-left {
+    transform: translateX(-3px);
+  }
+
+  .group:hover .fr-arrow-up-right {
+    transform: translate(2px, -2px);
+  }
+
+  .group:hover .fr-art-zoom {
+    transform: scale(1.02);
+  }
+}
+
+.fr-art-zoom {
+  transition: transform 500ms var(--fr-ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {

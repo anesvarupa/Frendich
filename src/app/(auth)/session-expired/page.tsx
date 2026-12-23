@@ -17,10 +17,14 @@ export default function SessionExpiredPage() {
       <div>
         <Link
           href="/sign-in"
-          className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-colors hover:bg-hover"
+          className="group fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-[background-color,transform] duration-150 ease-out hover:bg-hover active:scale-[0.96]"
         >
           <span>Go to sign in</span>
-          <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+          <ArrowRight
+            aria-hidden="true"
+            className="fr-arrow-right h-4 w-4"
+            strokeWidth={2}
+          />
         </Link>
       </div>
     </div>

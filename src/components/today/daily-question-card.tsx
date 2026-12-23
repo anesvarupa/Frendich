@@ -22,17 +22,17 @@ export function DailyQuestionCard({
     <Surface
       tone="forest"
       radius="feature"
-      className="grid overflow-hidden lg:grid-cols-[1.15fr_1fr]"
+      className="group/hero grid overflow-hidden lg:grid-cols-[1.15fr_1fr]"
     >
       {/* Mobile-first gallery frame on top so the Monet figure is framed cleanly; moves to right on desktop. */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden lg:order-2 lg:aspect-auto lg:min-h-[387px]">
+      <div className="group relative aspect-[16/9] w-full overflow-hidden lg:order-2 lg:aspect-auto lg:min-h-[387px]">
         <Image
           src={question.artworkUrl}
           alt={`${question.artworkTitle} — ${question.artworkCredit}`}
           fill
           priority
           sizes="(min-width: 1024px) 574px, 100vw"
-          className="object-cover object-[center_42%] lg:object-center"
+          className="fr-art-zoom object-cover object-[center_42%] lg:object-center"
         />
         <div
           aria-hidden="true"
@@ -56,18 +56,26 @@ export function DailyQuestionCard({
           {hasAnswered ? (
             <Link
               href="/today/shared"
-              className="fr-focus-forest inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-butter px-6 text-[15px] font-semibold leading-5 text-ink transition-colors hover:bg-[#EFE096]"
+              className="group fr-focus-forest inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-butter px-6 text-[15px] font-semibold leading-5 text-ink transition-[background-color,transform] duration-150 ease-out hover:bg-[#EFE096] active:scale-[0.96]"
             >
               <span>View my answer</span>
-              <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+              <ArrowRight
+                aria-hidden="true"
+                className="fr-arrow-right h-4 w-4"
+                strokeWidth={2}
+              />
             </Link>
           ) : (
             <Link
               href="/today/write"
-              className="fr-focus-forest inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-butter px-6 text-[15px] font-semibold leading-5 text-ink transition-colors hover:bg-[#EFE096]"
+              className="group fr-focus-forest inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-butter px-6 text-[15px] font-semibold leading-5 text-ink transition-[background-color,transform] duration-150 ease-out hover:bg-[#EFE096] active:scale-[0.96]"
             >
               <span>Write an answer</span>
-              <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+              <ArrowRight
+                aria-hidden="true"
+                className="fr-arrow-right h-4 w-4"
+                strokeWidth={2}
+              />
             </Link>
           )}
 

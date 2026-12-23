@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
+import { RevealItem } from "@/components/motion/reveal";
 import { Avatar, Surface } from "@/components/ui";
 import { getFirstName } from "@/domain/auth";
 import { getCircleAnswersPageData } from "@/lib/answers-data";
@@ -28,12 +29,14 @@ async function AnswersContent() {
 
   return (
     <div className="space-y-8 md:space-y-10">
-      <h1 className="font-serif text-[46px] leading-[1.08] tracking-[-0.02em] text-ink md:text-[60px] md:leading-[65px]">
-        Friends&apos; answers
-      </h1>
+      <RevealItem delay={0}>
+        <h1 className="font-serif text-[46px] leading-[1.08] tracking-[-0.02em] text-ink md:text-[60px] md:leading-[65px]">
+          Friends&apos; answers
+        </h1>
+      </RevealItem>
 
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,410px)] lg:gap-12">
-        <div className="space-y-8">
+        <RevealItem delay={0.07} className="space-y-8">
           {data.friendCount === 0 ? (
             <div className="space-y-4">
               <div className="inline-flex h-11 w-11 items-center justify-center rounded-field bg-soft text-accent">
@@ -56,19 +59,19 @@ async function AnswersContent() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href="/friends/find"
-                  className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-colors hover:bg-hover"
+                  className="group fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-[background-color,transform] duration-150 ease-out hover:bg-hover active:scale-[0.96]"
                 >
                   <span>Find a friend</span>
                   <ArrowRight
                     aria-hidden="true"
-                    className="h-4 w-4"
+                    className="fr-arrow-right h-4 w-4"
                     strokeWidth={2}
                   />
                 </Link>
 
                 <Link
                   href={ownAnswerHref}
-                  className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center rounded-pill border border-border bg-surface px-6 text-[15px] font-semibold leading-5 text-ink transition-colors hover:bg-soft/60"
+                  className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center rounded-pill border border-border bg-surface px-6 text-[15px] font-semibold leading-5 text-ink transition-[background-color,transform] duration-150 ease-out hover:bg-soft/60 active:scale-[0.96]"
                 >
                   {ownAnswerLabel}
                 </Link>
@@ -96,12 +99,12 @@ async function AnswersContent() {
               <div className="pt-2">
                 <Link
                   href={ownAnswerHref}
-                  className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-colors hover:bg-hover"
+                  className="group fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-[background-color,transform] duration-150 ease-out hover:bg-hover active:scale-[0.96]"
                 >
                   <span>{ownAnswerLabel}</span>
                   <ArrowRight
                     aria-hidden="true"
-                    className="h-4 w-4"
+                    className="fr-arrow-right h-4 w-4"
                     strokeWidth={2}
                   />
                 </Link>
@@ -149,30 +152,36 @@ async function AnswersContent() {
           <div>
             <Link
               href="/today"
-              className="fr-focus-paper inline-flex min-h-[44px] items-center gap-1.5 rounded-field text-[15px] font-semibold text-accent hover:text-hover"
+              className="group fr-focus-paper inline-flex min-h-[44px] items-center gap-1.5 rounded-field text-[15px] font-semibold text-accent transition-[color,transform] duration-150 ease-out hover:text-hover active:scale-[0.96]"
             >
-              <ArrowLeft aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+              <ArrowLeft
+                aria-hidden="true"
+                className="fr-arrow-left h-4 w-4"
+                strokeWidth={2}
+              />
               <span>Back to Today</span>
             </Link>
           </div>
-        </div>
+        </RevealItem>
 
-        <aside>
-          <Surface tone="soft" radius="feature" className="space-y-4 p-6">
-            <p className="inline-flex items-center gap-2 text-[13px] font-semibold leading-5 text-accent">
-              <Sun aria-hidden="true" className="h-4 w-4" strokeWidth={1.9} />
-              <span>Daily question</span>
-            </p>
+        <RevealItem delay={0.14}>
+          <aside>
+            <Surface tone="soft" radius="feature" className="space-y-4 p-6">
+              <p className="inline-flex items-center gap-2 text-[13px] font-semibold leading-5 text-accent">
+                <Sun aria-hidden="true" className="h-4 w-4" strokeWidth={1.9} />
+                <span>Daily question</span>
+              </p>
 
-            <h2 className="font-serif text-[32px] leading-[1.12] tracking-[-0.015em] text-ink">
-              {data.question.prompt}
-            </h2>
+              <h2 className="font-serif text-[32px] leading-[1.12] tracking-[-0.015em] text-ink">
+                {data.question.prompt}
+              </h2>
 
-            <p className="text-[13px] font-medium text-muted">
-              {data.formattedDate}
-            </p>
-          </Surface>
-        </aside>
+              <p className="text-[13px] font-medium text-muted">
+                {data.formattedDate}
+              </p>
+            </Surface>
+          </aside>
+        </RevealItem>
       </div>
     </div>
   );

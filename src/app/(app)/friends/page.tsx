@@ -2,6 +2,7 @@ import { ArrowRight, Users } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { CopyFriendIdButton } from "@/components/friends/copy-friend-id-button";
+import { RevealItem } from "@/components/motion/reveal";
 import { Avatar, FriendIdCard } from "@/components/ui";
 import { getFirstName } from "@/domain/auth";
 import { getFriendsPageData } from "@/lib/friends-data";
@@ -21,24 +22,30 @@ async function FriendsContent() {
 
   return (
     <div className="space-y-8 md:space-y-10">
-      <header className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-serif text-[46px] leading-[1.08] tracking-[-0.02em] text-ink md:text-[60px] md:leading-[65px]">
-          Friends
-        </h1>
+      <RevealItem delay={0}>
+        <header className="flex flex-wrap items-center justify-between gap-4">
+          <h1 className="font-serif text-[46px] leading-[1.08] tracking-[-0.02em] text-ink md:text-[60px] md:leading-[65px]">
+            Friends
+          </h1>
 
-        {!isEmpty ? (
-          <Link
-            href="/friends/find"
-            className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-colors hover:bg-hover"
-          >
-            <span>Find a friend</span>
-            <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
-          </Link>
-        ) : null}
-      </header>
+          {!isEmpty ? (
+            <Link
+              href="/friends/find"
+              className="group fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-[background-color,transform] duration-150 ease-out hover:bg-hover active:scale-[0.96]"
+            >
+              <span>Find a friend</span>
+              <ArrowRight
+                aria-hidden="true"
+                className="fr-arrow-right h-4 w-4"
+                strokeWidth={2}
+              />
+            </Link>
+          ) : null}
+        </header>
+      </RevealItem>
 
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,410px)] lg:gap-12">
-        <div>
+        <RevealItem delay={0.07}>
           {isEmpty ? (
             <div className="space-y-4">
               <div className="inline-flex h-11 w-11 items-center justify-center rounded-field bg-soft text-accent">
@@ -58,12 +65,12 @@ async function FriendsContent() {
               <div className="pt-2">
                 <Link
                   href="/friends/find"
-                  className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-colors hover:bg-hover"
+                  className="group fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-[background-color,transform] duration-150 ease-out hover:bg-hover active:scale-[0.96]"
                 >
                   <span>Find your first friend</span>
                   <ArrowRight
                     aria-hidden="true"
-                    className="h-4 w-4"
+                    className="fr-arrow-right h-4 w-4"
                     strokeWidth={2}
                   />
                 </Link>
@@ -153,7 +160,7 @@ async function FriendsContent() {
                 <div>
                   <Link
                     href="/answers"
-                    className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center rounded-pill border border-border bg-surface px-6 text-[15px] font-semibold leading-5 text-ink transition-colors hover:bg-soft/60"
+                    className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center rounded-pill border border-border bg-surface px-6 text-[15px] font-semibold leading-5 text-ink transition-[background-color,transform] duration-150 ease-out hover:bg-soft/60 active:scale-[0.96]"
                   >
                     Read today&apos;s answers
                   </Link>
@@ -161,12 +168,14 @@ async function FriendsContent() {
               ) : null}
             </div>
           )}
-        </div>
+        </RevealItem>
 
-        <aside className="space-y-3">
-          <FriendIdCard friendCode={currentUser.friendCode} tone="forest" />
-          <CopyFriendIdButton friendCode={currentUser.friendCode} />
-        </aside>
+        <RevealItem delay={0.14}>
+          <aside className="space-y-3">
+            <FriendIdCard friendCode={currentUser.friendCode} tone="forest" />
+            <CopyFriendIdButton friendCode={currentUser.friendCode} />
+          </aside>
+        </RevealItem>
       </div>
     </div>
   );

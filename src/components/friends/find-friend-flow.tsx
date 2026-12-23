@@ -81,7 +81,7 @@ export function FindFriendFlow() {
 
               <Link
                 href="/friends"
-                className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center rounded-pill border border-border bg-surface px-6 text-[15px] font-semibold leading-5 text-ink transition-colors hover:bg-soft/60"
+                className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center rounded-pill border border-border bg-surface px-6 text-[15px] font-semibold leading-5 text-ink transition-[background-color,transform] duration-150 ease-out hover:bg-soft/60 active:scale-[0.96]"
               >
                 Back to friends
               </Link>
@@ -190,10 +190,14 @@ export function FindFriendFlow() {
           <div>
             <Link
               href="/friends"
-              className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-colors hover:bg-hover"
+              className="group fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-[background-color,transform] duration-150 ease-out hover:bg-hover active:scale-[0.96]"
             >
               <span>Back to friends</span>
-              <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+              <ArrowRight
+                aria-hidden="true"
+                className="fr-arrow-right h-4 w-4"
+                strokeWidth={2}
+              />
             </Link>
           </div>
         </div>
@@ -237,19 +241,27 @@ export function FindFriendFlow() {
           <div className="flex flex-col items-start gap-3">
             <Link
               href="/friends"
-              className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-colors hover:bg-hover"
+              className="group fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-[background-color,transform] duration-150 ease-out hover:bg-hover active:scale-[0.96]"
             >
               <span>View friends</span>
-              <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+              <ArrowRight
+                aria-hidden="true"
+                className="fr-arrow-right h-4 w-4"
+                strokeWidth={2}
+              />
             </Link>
 
             <form action={formAction}>
               <input type="hidden" name="intent" value="reset" />
               <button
                 type="submit"
-                className="fr-focus-paper inline-flex min-h-[44px] items-center gap-1.5 rounded-field text-[15px] font-semibold text-accent hover:text-hover cursor-pointer"
+                className="group fr-focus-paper inline-flex min-h-[44px] items-center gap-1.5 rounded-field text-[15px] font-semibold text-accent transition-[color,transform] duration-150 ease-out hover:text-hover active:scale-[0.96] cursor-pointer"
               >
-                <ArrowLeft aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+                <ArrowLeft
+                  aria-hidden="true"
+                  className="fr-arrow-left h-4 w-4"
+                  strokeWidth={2}
+                />
                 <span>Search again</span>
               </button>
             </form>
@@ -295,19 +307,27 @@ export function FindFriendFlow() {
           <div className="flex flex-col items-start gap-3">
             <Link
               href="/activity"
-              className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-colors hover:bg-hover"
+              className="group fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-[background-color,transform] duration-150 ease-out hover:bg-hover active:scale-[0.96]"
             >
               <span>Review request</span>
-              <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+              <ArrowRight
+                aria-hidden="true"
+                className="fr-arrow-right h-4 w-4"
+                strokeWidth={2}
+              />
             </Link>
 
             <form action={formAction}>
               <input type="hidden" name="intent" value="reset" />
               <button
                 type="submit"
-                className="fr-focus-paper inline-flex min-h-[44px] items-center gap-1.5 rounded-field text-[15px] font-semibold text-accent hover:text-hover cursor-pointer"
+                className="group fr-focus-paper inline-flex min-h-[44px] items-center gap-1.5 rounded-field text-[15px] font-semibold text-accent transition-[color,transform] duration-150 ease-out hover:text-hover active:scale-[0.96] cursor-pointer"
               >
-                <ArrowLeft aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+                <ArrowLeft
+                  aria-hidden="true"
+                  className="fr-arrow-left h-4 w-4"
+                  strokeWidth={2}
+                />
                 <span>Search again</span>
               </button>
             </form>
@@ -353,19 +373,27 @@ export function FindFriendFlow() {
           <div className="flex flex-col items-start gap-3">
             <Link
               href="/friends"
-              className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-colors hover:bg-hover"
+              className="group fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-[background-color,transform] duration-150 ease-out hover:bg-hover active:scale-[0.96]"
             >
               <span>View friends</span>
-              <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+              <ArrowRight
+                aria-hidden="true"
+                className="fr-arrow-right h-4 w-4"
+                strokeWidth={2}
+              />
             </Link>
 
             <form action={formAction}>
               <input type="hidden" name="intent" value="reset" />
               <button
                 type="submit"
-                className="fr-focus-paper inline-flex min-h-[44px] items-center gap-1.5 rounded-field text-[15px] font-semibold text-accent hover:text-hover cursor-pointer"
+                className="group fr-focus-paper inline-flex min-h-[44px] items-center gap-1.5 rounded-field text-[15px] font-semibold text-accent transition-[color,transform] duration-150 ease-out hover:text-hover active:scale-[0.96] cursor-pointer"
               >
-                <ArrowLeft aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+                <ArrowLeft
+                  aria-hidden="true"
+                  className="fr-arrow-left h-4 w-4"
+                  strokeWidth={2}
+                />
                 <span>Search again</span>
               </button>
             </form>

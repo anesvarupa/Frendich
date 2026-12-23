@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { signOutAction } from "@/app/(auth)/actions";
 import { CopyFriendIdButton } from "@/components/friends/copy-friend-id-button";
+import { RevealItem } from "@/components/motion/reveal";
 import { Avatar, Banner, Button, FriendIdCard } from "@/components/ui";
 import type { AvatarTone } from "@/components/ui/avatar";
 
@@ -36,12 +37,14 @@ export function ProfileView({
 
   return (
     <div className="space-y-8 md:space-y-10">
-      <h1 className="font-serif text-[46px] leading-[1.08] tracking-[-0.02em] text-ink md:text-[60px] md:leading-[65px]">
-        Profile
-      </h1>
+      <RevealItem delay={0}>
+        <h1 className="font-serif text-[46px] leading-[1.08] tracking-[-0.02em] text-ink md:text-[60px] md:leading-[65px]">
+          Profile
+        </h1>
+      </RevealItem>
 
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,410px)] lg:gap-12">
-        <div className="space-y-6">
+        <RevealItem delay={0.07} className="space-y-6">
           {showSavedBanner ? (
             <Banner
               tone="success"
@@ -92,10 +95,14 @@ export function ProfileView({
           <div className="flex flex-wrap items-center gap-4 pt-2">
             <Link
               href="/profile/edit"
-              className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-[background-color,transform] duration-150 ease-out hover:bg-hover active:scale-[0.96]"
+              className="group fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-[background-color,transform] duration-150 ease-out hover:bg-hover active:scale-[0.96]"
             >
               <span>Edit profile</span>
-              <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+              <ArrowRight
+                aria-hidden="true"
+                className="fr-arrow-right h-4 w-4"
+                strokeWidth={2}
+              />
             </Link>
 
             <form action={signOutAction}>
@@ -104,12 +111,14 @@ export function ProfileView({
               </Button>
             </form>
           </div>
-        </div>
+        </RevealItem>
 
-        <aside className="space-y-3">
-          <FriendIdCard friendCode={friendCode} tone="forest" />
-          <CopyFriendIdButton friendCode={friendCode} />
-        </aside>
+        <RevealItem delay={0.14}>
+          <aside className="space-y-3">
+            <FriendIdCard friendCode={friendCode} tone="forest" />
+            <CopyFriendIdButton friendCode={friendCode} />
+          </aside>
+        </RevealItem>
       </div>
     </div>
   );
