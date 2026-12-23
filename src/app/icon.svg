@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Frendich">
+  <rect width="64" height="64" rx="16" fill="#213F33" />
+  <path
+    d="M21 15h24v6.5H28.5v8.8h14.2v6.4H28.5V49H21V15Z"
+    fill="#FFFDF2"
+  />
+</svg>
