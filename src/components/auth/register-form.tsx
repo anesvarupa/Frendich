@@ -39,7 +39,7 @@ export function RegisterForm() {
           name="name"
           type="text"
           autoComplete="name"
-          label="Full name"
+          label="Display name"
           placeholder="Harun Bilić"
           defaultValue={state.values?.name ?? ""}
           error={state.fieldErrors?.name}

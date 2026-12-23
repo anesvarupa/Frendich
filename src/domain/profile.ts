@@ -13,12 +13,12 @@ export const profileUpdateSchema = z.object({
       if (length < 1) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Enter your full name.",
+          message: "Enter your display name.",
         });
       } else if (length > PROFILE_NAME_MAX_LENGTH) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: `Use ${PROFILE_NAME_MAX_LENGTH} characters or fewer for your name.`,
+          message: `Use ${PROFILE_NAME_MAX_LENGTH} characters or fewer for your display name.`,
         });
       }
     }),

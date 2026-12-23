@@ -76,7 +76,7 @@ test("full two-user Frendich circle journey, profile edit, keyboard focus, and r
   try {
     // 1. User A signs up and receives a permanent FR-XXXXXX Friend ID
     await pageA.goto("/register");
-    await pageA.getByLabel("Full name").fill("Harun Bilić");
+    await pageA.getByLabel("Display name").fill("Harun Bilić");
     await pageA.getByLabel("Email address").fill(emailA);
     await pageA.getByLabel("Password").fill(password);
     await pageA.getByRole("button", { name: "Create account" }).click();
@@ -116,7 +116,7 @@ test("full two-user Frendich circle journey, profile edit, keyboard focus, and r
 
     // 3. User B signs up, tests Find-a-friend error + exact match, and sends request
     await pageB.goto("/register");
-    await pageB.getByLabel("Full name").fill("Lejla Hadžić");
+    await pageB.getByLabel("Display name").fill("Lejla Hadžić");
     await pageB.getByLabel("Email address").fill(emailB);
     await pageB.getByLabel("Password").fill(password);
     await pageB.getByRole("button", { name: "Create account" }).click();

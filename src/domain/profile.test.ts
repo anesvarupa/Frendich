@@ -33,7 +33,7 @@ describe("profileUpdateSchema", () => {
   it("rejects empty names, overly long names, and overly long bios", () => {
     expect(() =>
       profileUpdateSchema.parse({ name: "   ", bio: "" })
-    ).toThrow(/Enter your full name/);
+    ).toThrow(/Enter your display name/);
 
     expect(() =>
       profileUpdateSchema.parse({

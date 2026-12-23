@@ -11,7 +11,7 @@ export default defineConfig({
   },
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: "http://localhost:3000",
+    baseURL: "http://localhost:3100",
     trace: "on-first-retry",
     screenshot: "only-on-failure",
   },
@@ -22,9 +22,12 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: "npm run start",
-    url: "http://localhost:3000/sign-in",
-    reuseExistingServer: !process.env.CI,
+    command: "npx next start -p 3100",
+    url: "http://localhost:3100/sign-in",
+    reuseExistingServer: false,
     timeout: 60_000,
+    env: {
+      BETTER_AUTH_URL: "http://localhost:3100",
+    },
   },
 });

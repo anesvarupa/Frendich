@@ -83,7 +83,7 @@ export function EditProfileForm({
           name="name"
           type="text"
           autoComplete="name"
-          label="Full name"
+          label="Display name"
           placeholder="Harun Bilić"
           value={name}
           onChange={(event) => {

@@ -1,4 +1,8 @@
+"use client";
+
 import { AlertCircle, CheckCircle2, Inbox } from "lucide-react";
+import { useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
@@ -32,10 +36,14 @@ export function Banner({
   className,
 }: BannerProps) {
   const Icon = toneIcons[tone];
+  const prefersReducedMotion = useReducedMotion();
 
   return (
-    <div
+    <m.div
       role={tone === "danger" ? "alert" : "status"}
+      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.16, ease: [0.2, 0, 0, 1] }}
       className={cn(
         "flex items-start justify-between gap-4 rounded-surface px-5 py-4",
         toneClasses[tone],
@@ -59,6 +67,6 @@ export function Banner({
       </div>
 
       {action ? <div className="shrink-0">{action}</div> : null}
-    </div>
+    </m.div>
   );
 }

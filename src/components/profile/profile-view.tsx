@@ -1,13 +1,13 @@
 "use client";
 
-import { ArrowRight, Copy } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { signOutAction } from "@/app/(auth)/actions";
+import { CopyFriendIdButton } from "@/components/friends/copy-friend-id-button";
 import { Avatar, Banner, Button, FriendIdCard } from "@/components/ui";
 import type { AvatarTone } from "@/components/ui/avatar";
-import { copyTextToClipboard } from "@/lib/clipboard";
 
 export interface ProfileViewProps {
   name: string;
@@ -18,8 +18,6 @@ export interface ProfileViewProps {
   initialSavedBanner?: boolean;
 }
 
-type ProfileNotice = "none" | "saved" | "copied" | "manual";
-
 export function ProfileView({
   name,
   email,
@@ -29,23 +27,12 @@ export function ProfileView({
   initialSavedBanner = false,
 }: ProfileViewProps) {
   const router = useRouter();
-  const [notice, setNotice] = useState<ProfileNotice>(
-    initialSavedBanner ? "saved" : "none"
-  );
+  const [showSavedBanner, setShowSavedBanner] = useState(initialSavedBanner);
 
-  async function handleCopyId() {
-    const result = await copyTextToClipboard(friendCode);
-    setNotice(result);
+  function handleDismissSaved() {
+    setShowSavedBanner(false);
+    router.replace("/profile");
   }
-
-  function handleDismissNotice() {
-    setNotice("none");
-    if (initialSavedBanner) {
-      router.replace("/profile");
-    }
-  }
-
-  const hasNotice = notice !== "none";
 
   return (
     <div className="space-y-8 md:space-y-10">
@@ -55,23 +42,21 @@ export function ProfileView({
 
       <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,410px)] lg:gap-12">
         <div className="space-y-6">
-          {notice === "saved" ? (
+          {showSavedBanner ? (
             <Banner
               tone="success"
               title="Profile updated"
               description="Your changes are saved."
-            />
-          ) : notice === "copied" ? (
-            <Banner
-              tone="success"
-              title="ID copied"
-              description="Paste it into a message to your friend."
-            />
-          ) : notice === "manual" ? (
-            <Banner
-              tone="info"
-              title="Copy your ID manually"
-              description="Select the ID, then use your device's Copy command."
+              action={
+                <button
+                  type="button"
+                  onClick={handleDismissSaved}
+                  aria-label="Dismiss notice"
+                  className="fr-focus-paper inline-flex h-8 w-8 items-center justify-center rounded-pill text-muted transition-colors duration-150 hover:bg-paper/60 hover:text-ink cursor-pointer"
+                >
+                  <X aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+                </button>
+              }
             />
           ) : null}
 
@@ -105,23 +90,13 @@ export function ProfileView({
           </div>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
-            {hasNotice ? (
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={handleDismissNotice}
-              >
-                Back to profile
-              </Button>
-            ) : (
-              <Link
-                href="/profile/edit"
-                className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-colors hover:bg-hover"
-              >
-                <span>Edit profile</span>
-                <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
-              </Link>
-            )}
+            <Link
+              href="/profile/edit"
+              className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-accent px-6 text-[15px] font-semibold leading-5 text-on-dark transition-[background-color,transform] duration-150 ease-out hover:bg-hover active:scale-[0.96]"
+            >
+              <span>Edit profile</span>
+              <ArrowRight aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
+            </Link>
 
             <form action={signOutAction}>
               <Button type="submit" variant="danger">
@@ -133,17 +108,7 @@ export function ProfileView({
 
         <aside className="space-y-3">
           <FriendIdCard friendCode={friendCode} tone="forest" />
-
-          {notice !== "manual" ? (
-            <button
-              type="button"
-              onClick={handleCopyId}
-              className="fr-focus-paper inline-flex min-h-[44px] items-center gap-2 rounded-field text-[15px] font-semibold text-accent transition-colors hover:text-hover cursor-pointer"
-            >
-              <span>Copy my ID</span>
-              <Copy aria-hidden="true" className="h-4 w-4" strokeWidth={1.9} />
-            </button>
-          ) : null}
+          <CopyFriendIdButton friendCode={friendCode} />
         </aside>
       </div>
     </div>

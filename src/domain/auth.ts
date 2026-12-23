@@ -17,8 +17,8 @@ export const registerSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(1, "Enter your full name.")
-    .max(80, "Use 80 characters or fewer for your name."),
+    .min(1, "Enter your display name.")
+    .max(80, "Use 80 characters or fewer for your display name."),
   email: z
     .string()
     .trim()
