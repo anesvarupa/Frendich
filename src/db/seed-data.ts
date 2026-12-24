@@ -1,4 +1,8 @@
 import {
+  DAILY_PROMPTS,
+  getArtworkForPromptIndex,
+} from "@/db/daily-catalog";
+import {
   canonicalFriendPairKey,
   type NewAnswerRow,
   type NewDailyQuestionRow,
@@ -20,26 +24,34 @@ export const DEMO_USER_IDS = {
   harun: "demo_user_harun",
 } as const;
 
-function formatIsoDate(date: Date): string {
+export function formatIsoDate(date: Date): string {
   const year = date.getUTCFullYear();
   const month = String(date.getUTCMonth() + 1).padStart(2, "0");
   const day = String(date.getUTCDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
 }
 
-function addDays(base: Date, days: number): Date {
+export function addUtcDays(base: Date, days: number): Date {
   const next = new Date(base);
   next.setUTCDate(next.getUTCDate() + days);
   return next;
 }
 
-function startOfUtcDay(date: Date): Date {
+export function startOfUtcDay(date: Date): Date {
   return new Date(
-    Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate(), 0, 0, 0, 0)
+    Date.UTC(
+      date.getUTCFullYear(),
+      date.getUTCMonth(),
+      date.getUTCDate(),
+      0,
+      0,
+      0,
+      0
+    )
   );
 }
 
-function endOfUtcDay(date: Date): Date {
+export function endOfUtcDay(date: Date): Date {
   return new Date(
     Date.UTC(
       date.getUTCFullYear(),
@@ -52,54 +64,6 @@ function endOfUtcDay(date: Date): Date {
     )
   );
 }
-
-const QUESTION_TEMPLATES = [
-  {
-    id: "q_sunday_ideal",
-    dayOffset: 0,
-    prompt: "What does your ideal Sunday look like?",
-    artworkTitle: "On the Bank of the Seine, Bennecourt",
-    artworkCredit:
-      "Claude Monet, 1868. The Art Institute of Chicago, Potter Palmer Collection, 1922.427.",
-    artworkUrl: null,
-  },
-  {
-    id: "q_small_ritual",
-    dayOffset: 1,
-    prompt: "Which small daily habit quietly makes your week better?",
-    artworkTitle: "On the Bank of the Seine, Bennecourt",
-    artworkCredit:
-      "Claude Monet, 1868. The Art Institute of Chicago, Potter Palmer Collection, 1922.427.",
-    artworkUrl: null,
-  },
-  {
-    id: "q_place_to_revisit",
-    dayOffset: 2,
-    prompt: "What place would you revisit for an afternoon if you could?",
-    artworkTitle: "On the Bank of the Seine, Bennecourt",
-    artworkCredit:
-      "Claude Monet, 1868. The Art Institute of Chicago, Potter Palmer Collection, 1922.427.",
-    artworkUrl: null,
-  },
-  {
-    id: "q_song_memory",
-    dayOffset: 3,
-    prompt: "What song immediately brings back a specific memory for you?",
-    artworkTitle: "On the Bank of the Seine, Bennecourt",
-    artworkCredit:
-      "Claude Monet, 1868. The Art Institute of Chicago, Potter Palmer Collection, 1922.427.",
-    artworkUrl: null,
-  },
-  {
-    id: "q_good_advice",
-    dayOffset: 4,
-    prompt: "What piece of advice actually stuck with you this year?",
-    artworkTitle: "On the Bank of the Seine, Bennecourt",
-    artworkCredit:
-      "Claude Monet, 1868. The Art Institute of Chicago, Potter Palmer Collection, 1922.427.",
-    artworkUrl: null,
-  },
-] as const;
 
 export function buildSeedDataset(
   referenceDate: Date = new Date()
@@ -143,15 +107,17 @@ export function buildSeedDataset(
     },
   ];
 
-  const questions: NewDailyQuestionRow[] = QUESTION_TEMPLATES.map((item) => {
-    const day = addDays(referenceDate, item.dayOffset);
+  const questions: NewDailyQuestionRow[] = DAILY_PROMPTS.map((item, index) => {
+    const day = addUtcDays(referenceDate, index);
+    const artwork = getArtworkForPromptIndex(index);
+
     return {
       id: item.id,
       questionDate: formatIsoDate(day),
       prompt: item.prompt,
-      artworkTitle: item.artworkTitle,
-      artworkCredit: item.artworkCredit,
-      artworkUrl: item.artworkUrl,
+      artworkTitle: artwork.title,
+      artworkCredit: artwork.credit,
+      artworkUrl: artwork.url,
       opensAt: startOfUtcDay(day),
       closesAt: endOfUtcDay(day),
     };

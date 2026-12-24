@@ -1,7 +1,10 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { DAILY_ARTWORKS, DAILY_PROMPTS } from "@/db/daily-catalog";
+import { buildSeedDataset } from "@/db/seed-data";
 import { validateAnswer } from "@/domain/answer";
 import { isValidFriendId } from "@/domain/friend-id";
-import { buildSeedDataset } from "@/db/seed-data";
 
 describe("buildSeedDataset", () => {
   const dataset = buildSeedDataset(new Date("2026-12-10T12:00:00.000Z"));
@@ -18,14 +21,37 @@ describe("buildSeedDataset", () => {
     }
   });
 
-  it("provides valid question dates and open windows", () => {
-    const dates = new Set(dataset.questions.map((q) => q.questionDate));
-    expect(dates.size).toBe(dataset.questions.length);
+  it("provides 100 unique daily questions with valid dates, open windows, and bundled artworks", () => {
+    expect(DAILY_PROMPTS.length).toBe(100);
+    expect(DAILY_ARTWORKS.length).toBeGreaterThanOrEqual(12);
+    expect(dataset.questions.length).toBe(100);
 
-    for (const question of dataset.questions) {
+    const ids = new Set(dataset.questions.map((q) => q.id));
+    const dates = new Set(dataset.questions.map((q) => q.questionDate));
+    const prompts = new Set(dataset.questions.map((q) => q.prompt));
+
+    expect(ids.size).toBe(dataset.questions.length);
+    expect(dates.size).toBe(dataset.questions.length);
+    expect(prompts.size).toBe(dataset.questions.length);
+
+    for (let index = 0; index < dataset.questions.length; index += 1) {
+      const question = dataset.questions[index]!;
       expect(question.opensAt.getTime()).toBeLessThan(
         question.closesAt.getTime()
       );
+      expect(question.artworkUrl).toMatch(/^\/art\/.+\.(png|jpg|webp)$/);
+
+      // Ensure consecutive days never repeat the same painting.
+      if (index > 0) {
+        const previous = dataset.questions[index - 1]!;
+        expect(question.artworkUrl).not.toBe(previous.artworkUrl);
+      }
+    }
+
+    // Verify every referenced painting file actually exists on disk under public/art/.
+    for (const artwork of DAILY_ARTWORKS) {
+      const diskPath = path.join(process.cwd(), "public", artwork.url);
+      expect(existsSync(diskPath)).toBe(true);
     }
   });
 

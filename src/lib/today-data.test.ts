@@ -50,14 +50,22 @@ describe("today-data helpers", () => {
     expect(selected?.artworkUrl).toBe("/art/monet-bennecourt.png");
   });
 
-  it("rotates deterministically when today falls outside seeded dates", () => {
-    const selected = selectActiveQuestion(
+  it("rotates deterministically by Sarajevo calendar day when today falls outside seeded dates", () => {
+    const dayOne = selectActiveQuestion(
       sampleQuestions,
       "2027-03-01",
       new Date("2027-03-01T12:00:00.000Z")
     );
-    expect(selected).not.toBeNull();
-    expect(selected?.questionDate).toBe("2027-03-01");
+    const dayTwo = selectActiveQuestion(
+      sampleQuestions,
+      "2027-03-02",
+      new Date("2027-03-02T12:00:00.000Z")
+    );
+    expect(dayOne).not.toBeNull();
+    expect(dayTwo).not.toBeNull();
+    expect(dayOne?.questionDate).toBe("2027-03-01");
+    expect(dayTwo?.questionDate).toBe("2027-03-02");
+    expect(dayOne?.id).not.toBe(dayTwo?.id);
   });
 
   it("returns null when no questions exist", () => {

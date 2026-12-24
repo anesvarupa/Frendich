@@ -79,6 +79,23 @@ export function formatSarajevoTimeLabel(date: Date): string {
   }).format(date);
 }
 
+function isoDateToDayNumber(isoDate: string): number {
+  const parts = isoDate.split("-");
+  const year = Number(parts[0]);
+  const month = Number(parts[1]);
+  const day = Number(parts[2]);
+
+  if (
+    !Number.isInteger(year) ||
+    !Number.isInteger(month) ||
+    !Number.isInteger(day)
+  ) {
+    return 0;
+  }
+
+  return Math.floor(Date.UTC(year, month - 1, day) / 86_400_000);
+}
+
 export function selectActiveQuestion(
   allQuestions: readonly DailyQuestionRow[],
   todayIso: string,
@@ -102,8 +119,9 @@ export function selectActiveQuestion(
     };
   }
 
-  // Deterministic rotation fallback so demo environments stay active beyond the initial seeded week.
-  const dayNumber = Math.floor(now.getTime() / 86_400_000);
+  // Deterministic Sarajevo calendar-day rotation so questions and paintings
+  // rotate cleanly at midnight Europe/Sarajevo even after the initial 100 days.
+  const dayNumber = isoDateToDayNumber(todayIso);
   const picked = allQuestions[Math.abs(dayNumber) % allQuestions.length];
   if (!picked) {
     return null;

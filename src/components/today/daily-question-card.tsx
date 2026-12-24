@@ -29,6 +29,7 @@ export function DailyQuestionCard({
         <Image
           src={question.artworkUrl}
           alt={`${question.artworkTitle} — ${question.artworkCredit}`}
+          title={`${question.artworkTitle} — ${question.artworkCredit}`}
           fill
           priority
           sizes="(min-width: 1024px) 574px, 100vw"
