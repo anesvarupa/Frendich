@@ -12,6 +12,7 @@ export interface ButtonProps extends ComponentPropsWithoutRef<"button"> {
   variant?: ButtonVariant;
   loading?: boolean;
   loadingLabel?: string;
+  leadingIcon?: ReactNode;
   trailingIcon?: ReactNode;
 }
 
@@ -32,6 +33,7 @@ export function Button({
   variant = "primary",
   loading = false,
   loadingLabel,
+  leadingIcon,
   trailingIcon,
   disabled,
   className,
@@ -53,6 +55,11 @@ export function Button({
       )}
       {...props}
     >
+      {!loading && leadingIcon ? (
+        <span aria-hidden="true" className="inline-flex shrink-0">
+          {leadingIcon}
+        </span>
+      ) : null}
       <span>{loading && loadingLabel ? loadingLabel : children}</span>
       {!loading && trailingIcon ? (
         <span aria-hidden="true" className="fr-arrow-right inline-flex shrink-0">

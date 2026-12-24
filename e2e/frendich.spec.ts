@@ -1,3 +1,4 @@
+import path from "node:path";
 import { config } from "dotenv";
 import { expect, test } from "@playwright/test";
 import { inArray } from "drizzle-orm";
@@ -92,10 +93,25 @@ test("full two-user Frendich circle journey, profile edit, keyboard focus, and r
     expect(codeMatch).not.toBeNull();
     const harunCode = codeMatch![0];
 
-    // 2. User A visits Today, checks empty/over-limit validation, and shares an answer
+    // 2. User A visits Today, verifies daily artwork loads, checks empty validation, and shares an answer
     await pageA.getByRole("link", { name: "Go to Today" }).click();
     await expect(pageA).toHaveURL(/\/today/);
     await expect(pageA.getByText("No friends yet.")).toBeVisible();
+
+    const heroImageLoaded = await pageA.evaluate(async () => {
+      const img = document.querySelector("main img") as HTMLImageElement | null;
+      if (!img) return false;
+      if (!img.complete) {
+        await new Promise((resolve) => {
+          img.addEventListener("load", resolve, { once: true });
+          img.addEventListener("error", resolve, { once: true });
+        });
+      }
+      return img.complete && img.naturalWidth > 0;
+    });
+    expect(heroImageLoaded, "Today daily artwork image failed to load").toBe(
+      true
+    );
 
     await pageA.getByRole("link", { name: "Write an answer" }).click();
     await expect(pageA).toHaveURL(/\/today\/write/);
@@ -153,8 +169,21 @@ test("full two-user Frendich circle journey, profile edit, keyboard focus, and r
     await expect(pageB.getByText("1 friend answered")).toBeVisible();
     await expect(pageB.getByText(answerText)).toBeVisible();
 
-    // 5. User A edits profile bio and verifies persistence
+    // 5. User A uploads a custom profile photo, edits bio, verifies display across app, then removes photo
     await pageA.goto("/profile/edit");
+    const samplePhotoPath = path.join(
+      process.cwd(),
+      "public",
+      "art",
+      "monet-antibes.jpg"
+    );
+    const [fileChooser] = await Promise.all([
+      pageA.waitForEvent("filechooser"),
+      pageA.getByRole("button", { name: "Upload photo" }).click(),
+    ]);
+    await fileChooser.setFiles(samplePhotoPath);
+    await expect(pageA.getByText("Profile photo updated.")).toBeVisible();
+
     await pageA
       .getByLabel("Bio (optional)")
       .fill("Student u Sarajevu. Najbolje šetnje su nedjeljom.");
@@ -165,11 +194,52 @@ test("full two-user Frendich circle journey, profile edit, keyboard focus, and r
       pageA.getByText("Student u Sarajevu. Najbolje šetnje su nedjeljom.")
     ).toBeVisible();
 
+    // Verify uploaded photo loads from /api/avatars/[userId] in the larger profile avatar
+    const profileAvatar = pageA.locator('main img[src*="/api/avatars/"]').first();
+    await expect(profileAvatar).toBeVisible();
+    const avatarLoaded = await profileAvatar.evaluate(async (img: HTMLImageElement) => {
+      if (!img.complete) {
+        await new Promise((resolve) => {
+          img.addEventListener("load", resolve, { once: true });
+          img.addEventListener("error", resolve, { once: true });
+        });
+      }
+      return img.complete && img.naturalWidth > 0;
+    });
+    expect(avatarLoaded, "Uploaded profile avatar image failed to render").toBe(
+      true
+    );
+
+    await pageA.screenshot({
+      path: "test-results/profile-desktop-1440.png",
+      fullPage: false,
+    });
+
+    // Verify User B also sees User A's custom photo in Friends' answers
+    await pageB.goto("/answers");
+    await expect(
+      pageB.locator('main img[src*="/api/avatars/"]').first()
+    ).toBeVisible();
+
+    // Remove the photo and confirm clean fallback to initials
+    await pageA.goto("/profile/edit");
+    await pageA.getByRole("button", { name: "Remove" }).click();
+    await expect(pageA.getByText("Profile photo removed.")).toBeVisible();
+    await expect(pageA.locator('main img[src*="/api/avatars/"]')).toHaveCount(0);
+
     // 6. Responsive zero-overflow check + screenshots across 320 / 360 / 390 / 768 / 1440 px
     for (const vp of RESPONSIVE_VIEWPORTS) {
       await pageA.setViewportSize({ width: vp.width, height: vp.height });
       await pageA.goto("/today");
       await expect(pageA.getByRole("heading", { name: "Today" })).toBeVisible();
+      // Wait for staged RevealItem entrance animations (max delay 0.14s + 0.36s duration) to finish before snapshotting.
+      await pageA.waitForTimeout(600);
+      await pageA.waitForFunction(() => {
+        const animated = Array.from(
+          document.querySelectorAll("main [style*='opacity']")
+        );
+        return animated.every((el) => Number(getComputedStyle(el).opacity) > 0.99);
+      });
 
       const hasHorizontalOverflow = await pageA.evaluate(
         () => document.documentElement.scrollWidth > window.innerWidth + 1

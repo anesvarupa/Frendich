@@ -136,30 +136,44 @@ export function AvatarUploader({
     }
 
     startTransition(async () => {
-      const result = await uploadAvatarAction(dataUrl);
-      if (!result.ok) {
-        setFeedback({ kind: "error", message: result.error });
-        return;
-      }
+      try {
+        const result = await uploadAvatarAction(dataUrl);
+        if (!result.ok) {
+          setFeedback({ kind: "error", message: result.error });
+          return;
+        }
 
-      setImageUrl(result.imageUrl);
-      setFeedback({ kind: "success", message: "Profile photo updated." });
-      router.refresh();
+        setImageUrl(result.imageUrl);
+        setFeedback({ kind: "success", message: "Profile photo updated." });
+        router.refresh();
+      } catch {
+        setFeedback({
+          kind: "error",
+          message: "Couldn't upload your photo right now. Please try again.",
+        });
+      }
     });
   }
 
   function handleRemove() {
     setFeedback(null);
     startTransition(async () => {
-      const result = await removeAvatarAction();
-      if (!result.ok) {
-        setFeedback({ kind: "error", message: result.error });
-        return;
-      }
+      try {
+        const result = await removeAvatarAction();
+        if (!result.ok) {
+          setFeedback({ kind: "error", message: result.error });
+          return;
+        }
 
-      setImageUrl(null);
-      setFeedback({ kind: "success", message: "Profile photo removed." });
-      router.refresh();
+        setImageUrl(null);
+        setFeedback({ kind: "success", message: "Profile photo removed." });
+        router.refresh();
+      } catch {
+        setFeedback({
+          kind: "error",
+          message: "Couldn't remove your photo right now. Please try again.",
+        });
+      }
     });
   }
 
@@ -195,13 +209,9 @@ export function AvatarUploader({
               onClick={handleSelectClick}
               loading={isPending}
               loadingLabel="Updating..."
+              leadingIcon={<Camera className="h-4 w-4" strokeWidth={1.9} />}
             >
-              <Camera
-                aria-hidden="true"
-                className="h-4 w-4 shrink-0"
-                strokeWidth={1.9}
-              />
-              <span>{imageUrl ? "Change photo" : "Upload photo"}</span>
+              {imageUrl ? "Change photo" : "Upload photo"}
             </Button>
 
             {imageUrl ? (
@@ -210,13 +220,9 @@ export function AvatarUploader({
                 variant="danger"
                 onClick={handleRemove}
                 disabled={isPending}
+                leadingIcon={<Trash2 className="h-4 w-4" strokeWidth={1.9} />}
               >
-                <Trash2
-                  aria-hidden="true"
-                  className="h-4 w-4 shrink-0"
-                  strokeWidth={1.9}
-                />
-                <span>Remove</span>
+                Remove
               </Button>
             ) : null}
           </div>
