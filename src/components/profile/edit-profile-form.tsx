@@ -2,7 +2,7 @@
 
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
-import { useActionState, useState, type FormEvent } from "react";
+import { useActionState, useEffect, useRef, useState, type FormEvent } from "react";
 import {
   updateProfileAction,
   type EditProfileState,
@@ -19,6 +19,9 @@ export interface EditProfileFormProps {
   initialBio: string;
   avatarTone: AvatarTone;
   initialImageUrl: string | null;
+  onImageChange?: (nextUrl: string | null) => void;
+  onCancel?: () => void;
+  onSaved?: (next: { name: string; bio: string }) => void;
 }
 
 export function EditProfileForm({
@@ -26,6 +29,9 @@ export function EditProfileForm({
   initialBio,
   avatarTone,
   initialImageUrl,
+  onImageChange,
+  onCancel,
+  onSaved,
 }: EditProfileFormProps) {
   const initialState: EditProfileState = {
     status: "idle",
@@ -42,6 +48,21 @@ export function EditProfileForm({
   const [name, setName] = useState(initialName);
   const [bio, setBio] = useState(initialBio);
   const [offlineError, setOfflineError] = useState(false);
+  const lastHandledSaveRef = useRef<number | undefined>(undefined);
+
+  useEffect(() => {
+    if (
+      state.status === "saved" &&
+      state.savedAt &&
+      state.savedAt !== lastHandledSaveRef.current
+    ) {
+      lastHandledSaveRef.current = state.savedAt;
+      onSaved?.({
+        name: state.values.name,
+        bio: state.values.bio,
+      });
+    }
+  }, [onSaved, state.savedAt, state.status, state.values.bio, state.values.name]);
 
   const bioLength = countUnicodeCodePoints(bio.trim());
   const isBioOver = bioLength > PROFILE_BIO_MAX_LENGTH;
@@ -82,6 +103,7 @@ export function EditProfileForm({
         name={name || initialName}
         tone={avatarTone}
         initialImageUrl={initialImageUrl}
+        onImageChange={onImageChange}
       />
 
       <form
@@ -158,12 +180,23 @@ export function EditProfileForm({
             {showSaveError ? "Try again" : "Save changes"}
           </Button>
 
-          <Link
-            href="/profile"
-            className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center rounded-pill border border-border bg-surface px-6 text-[15px] font-semibold leading-5 text-ink transition-[background-color,transform] duration-150 ease-out hover:bg-soft/60 active:scale-[0.96]"
-          >
-            Cancel
-          </Link>
+          {onCancel ? (
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={isPending}
+              onClick={onCancel}
+            >
+              Cancel
+            </Button>
+          ) : (
+            <Link
+              href="/profile"
+              className="fr-focus-paper inline-flex min-h-[48px] items-center justify-center rounded-pill border border-border bg-surface px-6 text-[15px] font-semibold leading-5 text-ink transition-[background-color,transform] duration-150 ease-out hover:bg-soft/60 active:scale-[0.96]"
+            >
+              Cancel
+            </Link>
+          )}
         </div>
       </form>
     </div>

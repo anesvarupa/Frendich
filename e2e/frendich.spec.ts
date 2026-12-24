@@ -169,8 +169,15 @@ test("full two-user Frendich circle journey, profile edit, keyboard focus, and r
     await expect(pageB.getByText("1 friend answered")).toBeVisible();
     await expect(pageB.getByText(answerText)).toBeVisible();
 
-    // 5. User A uploads a custom profile photo, edits bio, verifies display across app, then removes photo
-    await pageA.goto("/profile/edit");
+    // 5. User A enters inline Edit profile (no page reload), crops & uploads photo, edits bio, saves inline, then removes photo
+    await pageA.goto("/profile");
+    await expect(pageA.getByRole("heading", { name: "Profile" })).toBeVisible();
+    await pageA.getByRole("button", { name: "Edit profile" }).click();
+    await expect(
+      pageA.getByRole("heading", { name: "Edit profile" })
+    ).toBeVisible();
+    await expect(pageA).toHaveURL(/\/profile$/);
+
     const samplePhotoPath = path.join(
       process.cwd(),
       "public",
@@ -182,13 +189,20 @@ test("full two-user Frendich circle journey, profile edit, keyboard focus, and r
       pageA.getByRole("button", { name: "Upload photo" }).click(),
     ]);
     await fileChooser.setFiles(samplePhotoPath);
+
+    // Interactive circular cropper dialog opens -> adjust zoom and save photo
+    await expect(
+      pageA.getByRole("dialog", { name: "Adjust photo" })
+    ).toBeVisible();
+    await pageA.getByRole("slider", { name: "Zoom" }).fill("1.3");
+    await pageA.getByRole("button", { name: "Save photo" }).click();
     await expect(pageA.getByText("Profile photo updated.")).toBeVisible();
 
     await pageA
       .getByLabel("Bio (optional)")
       .fill("Student u Sarajevu. Najbolje šetnje su nedjeljom.");
     await pageA.getByRole("button", { name: "Save changes" }).click();
-    await expect(pageA).toHaveURL(/\/profile\?saved=1/);
+    await expect(pageA.getByRole("heading", { name: "Profile" })).toBeVisible();
     await expect(pageA.getByText("Profile updated")).toBeVisible();
     await expect(
       pageA.getByText("Student u Sarajevu. Najbolje šetnje su nedjeljom.")
@@ -215,14 +229,23 @@ test("full two-user Frendich circle journey, profile edit, keyboard focus, and r
       fullPage: false,
     });
 
-    // Verify User B also sees User A's custom photo in Friends' answers
+    // Verify User B also sees User A's custom photo AND the daily painting on unified Today's answers
     await pageB.goto("/answers");
+    await expect(
+      pageB.getByRole("heading", { name: "Today's answers" })
+    ).toBeVisible();
     await expect(
       pageB.locator('main img[src*="/api/avatars/"]').first()
     ).toBeVisible();
+    await expect(pageB.locator("aside img").first()).toBeVisible();
+    await pageB.waitForTimeout(600);
+    await pageB.screenshot({
+      path: "test-results/answers-desktop-1440.png",
+      fullPage: false,
+    });
 
-    // Remove the photo and confirm clean fallback to initials
-    await pageA.goto("/profile/edit");
+    // Remove the photo inline and confirm clean fallback to initials
+    await pageA.getByRole("button", { name: "Edit profile" }).click();
     await pageA.getByRole("button", { name: "Remove" }).click();
     await expect(pageA.getByText("Profile photo removed.")).toBeVisible();
     await expect(pageA.locator('main img[src*="/api/avatars/"]')).toHaveCount(0);

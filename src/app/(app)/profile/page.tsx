@@ -3,7 +3,7 @@ import { ProfileView } from "@/components/profile/profile-view";
 import { requireCurrentUser } from "@/lib/session";
 
 interface ProfilePageProps {
-  searchParams: Promise<{ saved?: string }>;
+  searchParams: Promise<{ saved?: string; edit?: string }>;
 }
 
 async function ProfileContent({ searchParams }: ProfilePageProps) {
@@ -21,6 +21,7 @@ async function ProfileContent({ searchParams }: ProfilePageProps) {
       avatarTone={currentUser.avatarTone}
       imageUrl={currentUser.image}
       initialSavedBanner={params.saved === "1"}
+      initialEditMode={params.edit === "1"}
     />
   );
 }

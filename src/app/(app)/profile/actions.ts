@@ -13,7 +13,8 @@ import { profileUpdateSchema } from "@/domain/profile";
 import { getCurrentUser } from "@/lib/session";
 
 export interface EditProfileState {
-  status: "idle" | "validation_error" | "save_error";
+  status: "idle" | "validation_error" | "save_error" | "saved";
+  savedAt?: number;
   bannerTitle?: string;
   bannerDescription?: string;
   fieldErrors?: {
@@ -94,7 +95,15 @@ export async function updateProfileAction(
   }
 
   revalidateAllProfileSurfaces();
-  redirect("/profile?saved=1");
+
+  return {
+    status: "saved",
+    savedAt: Date.now(),
+    values: {
+      name: parsed.data.name,
+      bio: parsed.data.bio ?? "",
+    },
+  };
 }
 
 export async function uploadAvatarAction(
