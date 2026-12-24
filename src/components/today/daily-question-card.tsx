@@ -56,10 +56,10 @@ export function DailyQuestionCard({
         <div className="mt-7 flex flex-col items-start gap-4 md:mt-8 md:gap-5">
           {hasAnswered ? (
             <Link
-              href="/today/shared"
+              href="/answers"
               className="group fr-focus-forest inline-flex min-h-[48px] items-center justify-center gap-2 rounded-pill bg-butter px-6 text-[15px] font-semibold leading-5 text-ink transition-[background-color,transform] duration-150 ease-out hover:bg-[#EFE096] active:scale-[0.96]"
             >
-              <span>View my answer</span>
+              <span>View today&apos;s answers</span>
               <ArrowRight
                 aria-hidden="true"
                 className="fr-arrow-right h-4 w-4"

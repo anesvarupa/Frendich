@@ -11,7 +11,7 @@ async function WriteAnswerContent() {
   const data = await getTodayDashboardData(currentUser.id);
 
   if (data.myAnswer) {
-    redirect("/today/shared");
+    redirect("/answers");
   }
 
   return (

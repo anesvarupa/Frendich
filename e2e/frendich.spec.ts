@@ -126,7 +126,7 @@ test("full two-user Frendich circle journey, profile edit, keyboard focus, and r
     await pageA.getByLabel("Answer").fill(answerText);
     await pageA.getByRole("button", { name: "Share answer" }).click();
 
-    await expect(pageA).toHaveURL(/\/today\/shared/);
+    await expect(pageA).toHaveURL(/\/answers\?shared=1/);
     await expect(pageA.getByText("Shared with your friends")).toBeVisible();
     await expect(pageA.getByRole("article").getByText(answerText)).toBeVisible();
 

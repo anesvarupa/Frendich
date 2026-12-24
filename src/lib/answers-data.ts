@@ -28,6 +28,11 @@ export interface CircleAnswersPageData {
   question: ActiveDailyQuestion;
   formattedDate: string;
   friendCount: number;
+  myAnswer: {
+    id: string;
+    body: string;
+    createdAt: Date;
+  } | null;
   hasOwnAnswer: boolean;
   entries: FriendAnswerEntry[];
 }
@@ -69,7 +74,11 @@ export async function getCircleAnswersPageData(
         )
       ),
     db
-      .select({ id: answers.id })
+      .select({
+        id: answers.id,
+        body: answers.body,
+        createdAt: answers.createdAt,
+      })
       .from(answers)
       .where(
         and(eq(answers.userId, viewerId), eq(answers.questionId, question.id))
@@ -102,11 +111,14 @@ export async function getCircleAnswersPageData(
           .orderBy(desc(answers.createdAt))
       : [];
 
+  const myAnswer = ownAnswerRows[0] ?? null;
+
   return {
     question,
     formattedDate: formatSarajevoDateLabel(now),
     friendCount: acceptedFriendIds.length,
-    hasOwnAnswer: ownAnswerRows.length > 0,
+    myAnswer,
+    hasOwnAnswer: myAnswer !== null,
     entries: filterVisibleCircleAnswers(viewerId, edges, friendAnswerRows),
   };
 }

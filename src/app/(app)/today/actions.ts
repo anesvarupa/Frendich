@@ -111,5 +111,5 @@ export async function submitAnswerAction(
   revalidatePath("/today");
   revalidatePath("/today/shared");
   revalidatePath("/answers");
-  redirect("/today/shared");
+  redirect("/answers?shared=1");
 }

@@ -7,8 +7,9 @@ describe("isNavItemActive", () => {
     expect(isNavItemActive("/friends", "/friends")).toBe(true);
   });
 
-  it("matches nested subroutes under a section", () => {
+  it("matches nested subroutes and today's answers under a section", () => {
     expect(isNavItemActive("/today/write", "/today")).toBe(true);
+    expect(isNavItemActive("/answers", "/today")).toBe(true);
     expect(isNavItemActive("/friends/find", "/friends")).toBe(true);
   });
 

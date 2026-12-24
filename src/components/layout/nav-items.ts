@@ -17,5 +17,8 @@ export function isNavItemActive(pathname: string, href: string): boolean {
   if (pathname === href) {
     return true;
   }
+  if (href === "/today" && (pathname === "/answers" || pathname.startsWith("/answers/"))) {
+    return true;
+  }
   return pathname.startsWith(`${href}/`);
 }
