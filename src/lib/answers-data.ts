@@ -19,6 +19,7 @@ export interface FriendAnswerEntry {
   authorId: string;
   authorName: string;
   authorTone: AvatarTone;
+  authorImage: string | null;
   body: string;
   createdAt: Date;
 }
@@ -86,6 +87,7 @@ export async function getCircleAnswersPageData(
             authorId: answers.userId,
             authorName: userTable.name,
             authorTone: userTable.avatarTone,
+            authorImage: userTable.image,
             body: answers.body,
             createdAt: answers.createdAt,
           })

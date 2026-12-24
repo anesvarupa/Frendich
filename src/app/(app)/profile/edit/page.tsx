@@ -20,6 +20,8 @@ async function EditProfileContent() {
           <EditProfileForm
             initialName={currentUser.name}
             initialBio={currentUser.bio ?? ""}
+            avatarTone={currentUser.avatarTone}
+            initialImageUrl={currentUser.image}
           />
         </RevealItem>
 

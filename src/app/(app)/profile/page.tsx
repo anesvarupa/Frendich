@@ -19,6 +19,7 @@ async function ProfileContent({ searchParams }: ProfilePageProps) {
       bio={currentUser.bio}
       friendCode={currentUser.friendCode}
       avatarTone={currentUser.avatarTone}
+      imageUrl={currentUser.image}
       initialSavedBanner={params.saved === "1"}
     />
   );

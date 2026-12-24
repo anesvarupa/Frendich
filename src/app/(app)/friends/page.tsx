@@ -98,6 +98,7 @@ async function FriendsContent() {
                         <Avatar
                           name={friend.name}
                           tone={friend.avatarTone}
+                          imageUrl={friend.image}
                           size="md"
                         />
                         <div className="min-w-0">
@@ -137,6 +138,7 @@ async function FriendsContent() {
                         <Avatar
                           name={person.name}
                           tone={person.avatarTone}
+                          imageUrl={person.image}
                           size="md"
                         />
                         <div className="min-w-0 space-y-0.5">

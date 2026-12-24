@@ -32,6 +32,7 @@ export interface CircleAnswerPreview {
   id: string;
   authorName: string;
   authorTone: AvatarTone;
+  authorImage: string | null;
   body: string;
   createdAt: Date;
 }
@@ -40,6 +41,7 @@ export interface IncomingRequestPreview {
   friendshipId: string;
   requesterName: string;
   requesterTone: AvatarTone;
+  requesterImage: string | null;
 }
 
 export interface TodayDashboardData {
@@ -247,6 +249,7 @@ export async function getTodayDashboardData(
             createdAt: answers.createdAt,
             authorName: userTable.name,
             authorTone: userTable.avatarTone,
+            authorImage: userTable.image,
           })
           .from(answers)
           .innerJoin(userTable, eq(answers.userId, userTable.id))
@@ -264,6 +267,7 @@ export async function getTodayDashboardData(
           .select({
             name: userTable.name,
             avatarTone: userTable.avatarTone,
+            image: userTable.image,
           })
           .from(userTable)
           .where(eq(userTable.id, incomingPending[0].requesterId))
@@ -284,6 +288,7 @@ export async function getTodayDashboardData(
           id: firstCircle.id,
           authorName: firstCircle.authorName,
           authorTone: firstCircle.authorTone,
+          authorImage: firstCircle.authorImage,
           body: firstCircle.body,
           createdAt: firstCircle.createdAt,
         }
@@ -294,6 +299,7 @@ export async function getTodayDashboardData(
             friendshipId: firstPending.id,
             requesterName: firstRequester.name,
             requesterTone: firstRequester.avatarTone,
+            requesterImage: firstRequester.image,
           }
         : null,
     pendingRequestCount: incomingPending.length,

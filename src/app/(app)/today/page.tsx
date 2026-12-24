@@ -96,6 +96,7 @@ async function TodayContent() {
                     <Avatar
                       name={data.latestCircleAnswer.authorName}
                       tone={data.latestCircleAnswer.authorTone}
+                      imageUrl={data.latestCircleAnswer.authorImage}
                       size="md"
                     />
                     <div>
@@ -142,6 +143,7 @@ async function TodayContent() {
                       <Avatar
                         name={data.pendingRequest.requesterName}
                         tone={data.pendingRequest.requesterTone}
+                        imageUrl={data.pendingRequest.requesterImage}
                         size="md"
                       />
                       <div>

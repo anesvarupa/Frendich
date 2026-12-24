@@ -174,6 +174,17 @@ export const friendships = pgTable(
   ]
 );
 
+export const userAvatars = pgTable("user_avatars", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => user.id, { onDelete: "cascade" }),
+  mimeType: text("mime_type").notNull(),
+  dataBase64: text("data_base64").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true })
+    .notNull()
+    .defaultNow(),
+});
+
 /**
  * Produces an order-independent unique key for any pair of users so that
  * A -> B and B -> A can never create duplicate friendship rows in Postgres.
@@ -190,6 +201,8 @@ export function canonicalFriendPairKey(
 
 export type UserRow = typeof user.$inferSelect;
 export type NewUserRow = typeof user.$inferInsert;
+export type UserAvatarRow = typeof userAvatars.$inferSelect;
+export type NewUserAvatarRow = typeof userAvatars.$inferInsert;
 export type DailyQuestionRow = typeof dailyQuestions.$inferSelect;
 export type NewDailyQuestionRow = typeof dailyQuestions.$inferInsert;
 export type AnswerRow = typeof answers.$inferSelect;

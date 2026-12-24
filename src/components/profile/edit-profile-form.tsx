@@ -7,7 +7,9 @@ import {
   updateProfileAction,
   type EditProfileState,
 } from "@/app/(app)/profile/actions";
+import { AvatarUploader } from "@/components/profile/avatar-uploader";
 import { Banner, Button, Input } from "@/components/ui";
+import type { AvatarTone } from "@/components/ui/avatar";
 import { countUnicodeCodePoints } from "@/domain/answer";
 import { PROFILE_BIO_MAX_LENGTH } from "@/domain/profile";
 import { cn } from "@/lib/cn";
@@ -15,11 +17,15 @@ import { cn } from "@/lib/cn";
 export interface EditProfileFormProps {
   initialName: string;
   initialBio: string;
+  avatarTone: AvatarTone;
+  initialImageUrl: string | null;
 }
 
 export function EditProfileForm({
   initialName,
   initialBio,
+  avatarTone,
+  initialImageUrl,
 }: EditProfileFormProps) {
   const initialState: EditProfileState = {
     status: "idle",
@@ -71,6 +77,12 @@ export function EditProfileForm({
           }
         />
       ) : null}
+
+      <AvatarUploader
+        name={name || initialName}
+        tone={avatarTone}
+        initialImageUrl={initialImageUrl}
+      />
 
       <form
         action={formAction}

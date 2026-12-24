@@ -106,6 +106,7 @@ export function FindFriendFlow() {
             <Avatar
               name={state.person.name}
               tone={state.person.avatarTone}
+              imageUrl={state.person.image}
               size="md"
             />
             <div>
@@ -174,6 +175,7 @@ export function FindFriendFlow() {
             <Avatar
               name={state.person.name}
               tone={state.person.avatarTone}
+              imageUrl={state.person.image}
               size="md"
             />
             <div className="space-y-0.5">
@@ -226,6 +228,7 @@ export function FindFriendFlow() {
             <Avatar
               name={state.person.name}
               tone={state.person.avatarTone}
+              imageUrl={state.person.image}
               size="md"
             />
             <div>
@@ -292,6 +295,7 @@ export function FindFriendFlow() {
             <Avatar
               name={state.person.name}
               tone={state.person.avatarTone}
+              imageUrl={state.person.image}
               size="md"
             />
             <div>
@@ -358,6 +362,7 @@ export function FindFriendFlow() {
             <Avatar
               name={state.person.name}
               tone={state.person.avatarTone}
+              imageUrl={state.person.image}
               size="md"
             />
             <div>

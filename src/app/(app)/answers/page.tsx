@@ -128,6 +128,7 @@ async function AnswersContent() {
                       <Avatar
                         name={entry.authorName}
                         tone={entry.authorTone}
+                        imageUrl={entry.authorImage}
                         size="md"
                       />
                       <div>

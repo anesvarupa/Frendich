@@ -30,12 +30,14 @@ export interface AppNavigationProps {
   userName: string;
   userFullName?: string;
   userTone?: AvatarTone;
+  userImage?: string | null;
 }
 
 export function AppNavigation({
   userName,
   userFullName,
   userTone = "sage",
+  userImage = null,
 }: AppNavigationProps) {
   const pathname = usePathname();
   // Optimistic target keeps the pill gliding immediately on click until pathname catches up.
@@ -119,7 +121,12 @@ export function AppNavigation({
             aria-label={`Open profile for ${userFullName ?? userName}`}
             className="fr-focus-paper inline-flex min-h-[44px] min-w-0 items-center gap-2 rounded-pill pr-1 text-[15px] font-semibold text-ink transition-opacity duration-150 ease-out hover:opacity-85 min-[360px]:gap-2.5"
           >
-            <Avatar name={userFullName ?? userName} tone={userTone} size="md" />
+            <Avatar
+              name={userFullName ?? userName}
+              tone={userTone}
+              imageUrl={userImage}
+              size="md"
+            />
             <span className="max-w-[84px] truncate min-[360px]:max-w-[120px]">
               {userName}
             </span>

@@ -48,6 +48,7 @@ async function AnswerSharedContent() {
               <Avatar
                 name={currentUser.name}
                 tone={currentUser.avatarTone}
+                imageUrl={currentUser.image}
                 size="md"
               />
               <div>

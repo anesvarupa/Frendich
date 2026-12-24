@@ -16,6 +16,7 @@ export interface ProfileViewProps {
   bio: string | null;
   friendCode: string;
   avatarTone: AvatarTone;
+  imageUrl?: string | null;
   initialSavedBanner?: boolean;
 }
 
@@ -25,6 +26,7 @@ export function ProfileView({
   bio,
   friendCode,
   avatarTone,
+  imageUrl = null,
   initialSavedBanner = false,
 }: ProfileViewProps) {
   const router = useRouter();
@@ -63,11 +65,21 @@ export function ProfileView({
             />
           ) : null}
 
-          <div className="flex items-center gap-3.5 border-b border-line pb-5">
-            <Avatar name={name} tone={avatarTone} size="md" />
-            <h2 className="font-display text-[22px] font-bold leading-7 tracking-[-0.02em] text-ink break-words">
-              {name}
-            </h2>
+          <div className="flex items-center gap-4 border-b border-line pb-6 md:gap-5">
+            <Avatar
+              name={name}
+              tone={avatarTone}
+              size="xl"
+              imageUrl={imageUrl}
+            />
+            <div className="min-w-0 space-y-1">
+              <h2 className="font-display text-[24px] font-bold leading-7 tracking-[-0.02em] text-ink break-words md:text-[28px] md:leading-8">
+                {name}
+              </h2>
+              <p className="text-[13px] font-medium tracking-[0.02em] text-muted">
+                {friendCode}
+              </p>
+            </div>
           </div>
 
           <div className="space-y-5">

@@ -105,6 +105,7 @@ export function IncomingRequestsPanel({
                     <Avatar
                       name={person.name}
                       tone={person.avatarTone}
+                      imageUrl={person.image}
                       size="md"
                     />
                     <div className="min-w-0">

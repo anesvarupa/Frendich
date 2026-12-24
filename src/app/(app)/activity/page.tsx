@@ -46,6 +46,7 @@ async function ActivityContent() {
                       <Avatar
                         name={friend.name}
                         tone={friend.avatarTone}
+                        imageUrl={friend.image}
                         size="md"
                       />
                       <div className="min-w-0">

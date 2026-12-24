@@ -23,6 +23,7 @@ export interface FoundPerson {
   name: string;
   friendCode: string;
   avatarTone: AvatarTone;
+  image: string | null;
 }
 
 export type FindFriendState =
@@ -71,6 +72,7 @@ export async function findFriendAction(
           name: userTable.name,
           friendCode: userTable.friendCode,
           avatarTone: userTable.avatarTone,
+          image: userTable.image,
         })
         .from(userTable)
         .where(eq(userTable.id, targetUserId))
@@ -160,6 +162,7 @@ export async function findFriendAction(
               name: userTable.name,
               friendCode: userTable.friendCode,
               avatarTone: userTable.avatarTone,
+              image: userTable.image,
               bio: userTable.bio,
             })
             .from(userTable)
@@ -228,6 +231,7 @@ export async function findFriendAction(
             name: matchedRow!.name,
             friendCode: matchedRow!.friendCode,
             avatarTone: matchedRow!.avatarTone,
+            image: matchedRow!.image,
           },
         };
       case "incoming_request":
@@ -238,6 +242,7 @@ export async function findFriendAction(
             name: matchedRow!.name,
             friendCode: matchedRow!.friendCode,
             avatarTone: matchedRow!.avatarTone,
+            image: matchedRow!.image,
           },
         };
       case "outgoing_request":
@@ -248,6 +253,7 @@ export async function findFriendAction(
             name: matchedRow!.name,
             friendCode: matchedRow!.friendCode,
             avatarTone: matchedRow!.avatarTone,
+            image: matchedRow!.image,
           },
         };
       case "match":
@@ -258,6 +264,7 @@ export async function findFriendAction(
             name: matchedRow!.name,
             friendCode: matchedRow!.friendCode,
             avatarTone: matchedRow!.avatarTone,
+            image: matchedRow!.image,
           },
         };
     }

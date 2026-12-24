@@ -10,6 +10,7 @@ export interface FriendPersonItem {
   name: string;
   friendCode: string;
   avatarTone: AvatarTone;
+  image: string | null;
   bio: string | null;
 }
 
@@ -89,6 +90,7 @@ export async function getFriendsPageData(
       name: userTable.name,
       friendCode: userTable.friendCode,
       avatarTone: userTable.avatarTone,
+      image: userTable.image,
       bio: userTable.bio,
     })
     .from(userTable)
@@ -114,6 +116,7 @@ export async function getFriendsPageData(
       name: person.name,
       friendCode: person.friendCode,
       avatarTone: person.avatarTone,
+      image: person.image,
       bio: person.bio,
     };
 

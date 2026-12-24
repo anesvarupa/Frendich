@@ -13,6 +13,7 @@ async function AuthenticatedAppShell({ children }: { children: ReactNode }) {
         userName={getFirstName(currentUser.name)}
         userFullName={currentUser.name}
         userTone={currentUser.avatarTone}
+        userImage={currentUser.image}
       />
 
       <main

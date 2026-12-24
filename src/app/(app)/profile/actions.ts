@@ -4,7 +4,11 @@ import { eq } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db";
-import { user as userTable } from "@/db/schema";
+import { user as userTable, userAvatars } from "@/db/schema";
+import {
+  buildAvatarPublicUrl,
+  validateAvatarDataUrl,
+} from "@/domain/avatar";
 import { profileUpdateSchema } from "@/domain/profile";
 import { getCurrentUser } from "@/lib/session";
 
@@ -20,6 +24,20 @@ export interface EditProfileState {
     name: string;
     bio: string;
   };
+}
+
+export type AvatarActionResult =
+  | { ok: true; imageUrl: string | null }
+  | { ok: false; error: string };
+
+function revalidateAllProfileSurfaces() {
+  revalidatePath("/", "layout");
+  revalidatePath("/profile");
+  revalidatePath("/profile/edit");
+  revalidatePath("/today");
+  revalidatePath("/friends");
+  revalidatePath("/activity");
+  revalidatePath("/answers");
 }
 
 export async function updateProfileAction(
@@ -75,12 +93,89 @@ export async function updateProfileAction(
     };
   }
 
-  revalidatePath("/", "layout");
-  revalidatePath("/profile");
-  revalidatePath("/today");
-  revalidatePath("/friends");
-  revalidatePath("/activity");
-  revalidatePath("/answers");
-
+  revalidateAllProfileSurfaces();
   redirect("/profile?saved=1");
+}
+
+export async function uploadAvatarAction(
+  dataUrl: string
+): Promise<AvatarActionResult> {
+  const currentUser = await getCurrentUser();
+  if (!currentUser) {
+    redirect("/session-expired");
+  }
+
+  const validation = validateAvatarDataUrl(dataUrl);
+  if (!validation.ok) {
+    return { ok: false, error: validation.error };
+  }
+
+  const now = new Date();
+  const publicUrl = buildAvatarPublicUrl(currentUser.id, now.getTime());
+
+  try {
+    const db = getDb();
+    await db
+      .insert(userAvatars)
+      .values({
+        userId: currentUser.id,
+        mimeType: validation.mimeType,
+        dataBase64: validation.dataBase64,
+        updatedAt: now,
+      })
+      .onConflictDoUpdate({
+        target: userAvatars.userId,
+        set: {
+          mimeType: validation.mimeType,
+          dataBase64: validation.dataBase64,
+          updatedAt: now,
+        },
+      });
+
+    await db
+      .update(userTable)
+      .set({
+        image: publicUrl,
+        updatedAt: now,
+      })
+      .where(eq(userTable.id, currentUser.id));
+  } catch {
+    return {
+      ok: false,
+      error: "Couldn't save your profile photo right now. Please try again.",
+    };
+  }
+
+  revalidateAllProfileSurfaces();
+  return { ok: true, imageUrl: publicUrl };
+}
+
+export async function removeAvatarAction(): Promise<AvatarActionResult> {
+  const currentUser = await getCurrentUser();
+  if (!currentUser) {
+    redirect("/session-expired");
+  }
+
+  try {
+    const db = getDb();
+    await db
+      .delete(userAvatars)
+      .where(eq(userAvatars.userId, currentUser.id));
+
+    await db
+      .update(userTable)
+      .set({
+        image: null,
+        updatedAt: new Date(),
+      })
+      .where(eq(userTable.id, currentUser.id));
+  } catch {
+    return {
+      ok: false,
+      error: "Couldn't remove your profile photo right now. Please try again.",
+    };
+  }
+
+  revalidateAllProfileSurfaces();
+  return { ok: true, imageUrl: null };
 }

@@ -13,6 +13,7 @@ export interface AuthenticatedUser {
   friendCode: string;
   bio: string | null;
   avatarTone: AvatarTone;
+  image: string | null;
 }
 
 const SESSION_COOKIE_NAMES = [
@@ -43,6 +44,7 @@ export async function getCurrentUser(): Promise<AuthenticatedUser | null> {
       friendCode: userTable.friendCode,
       bio: userTable.bio,
       avatarTone: userTable.avatarTone,
+      image: userTable.image,
     })
     .from(userTable)
     .where(eq(userTable.id, sessionResult.user.id))
@@ -60,6 +62,7 @@ export async function getCurrentUser(): Promise<AuthenticatedUser | null> {
     friendCode: row.friendCode,
     bio: row.bio,
     avatarTone: row.avatarTone,
+    image: row.image,
   };
 }
 
