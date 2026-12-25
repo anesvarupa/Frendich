@@ -27,6 +27,12 @@ const dmSans = DM_Sans({
 export const metadata: Metadata = {
   title: "Frendich",
   description: "One daily question, shared privately with your circle of friends.",
+  openGraph: {
+    title: "Frendich",
+    description:
+      "One daily question, shared privately with your circle of friends.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

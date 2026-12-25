@@ -6,12 +6,40 @@ import { getDb } from "@/db";
 import * as schema from "@/db/schema";
 import { allocateUniqueFriendCode, pickAvatarTone } from "@/domain/auth";
 
+function resolveAuthOrigins(): { baseURL: string; trustedOrigins: string[] } {
+  const configured = process.env.BETTER_AUTH_URL?.trim();
+  const productionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim()
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.trim()}`
+    : undefined;
+  const previewUrl = process.env.VERCEL_URL?.trim()
+    ? `https://${process.env.VERCEL_URL.trim()}`
+    : undefined;
+
+  const baseURL = configured || productionUrl || previewUrl || "http://localhost:3000";
+  const trustedOrigins = Array.from(
+    new Set(
+      [baseURL, configured, productionUrl, previewUrl].filter(
+        (value): value is string => Boolean(value)
+      )
+    )
+  );
+
+  return { baseURL, trustedOrigins };
+}
+
 function createAuthInstance() {
   const db = getDb();
+  const { baseURL, trustedOrigins } = resolveAuthOrigins();
 
   return betterAuth({
     secret: process.env.BETTER_AUTH_SECRET,
-    baseURL: process.env.BETTER_AUTH_URL ?? "http://localhost:3000",
+    baseURL,
+    trustedOrigins,
+    rateLimit: {
+      enabled: process.env.NODE_ENV === "production",
+      window: 60,
+      max: 100,
+    },
     database: drizzleAdapter(db, {
       provider: "pg",
       schema: {

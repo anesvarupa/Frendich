@@ -28,7 +28,12 @@ test.afterAll(async () => {
 
 test("unauthenticated visitors redirect to sign-in and invalid forms show Figma errors", async ({
   page,
+  request,
 }) => {
+  // Verify private avatar endpoint rejects unauthenticated requests
+  const avatarResponse = await request.get("/api/avatars/nonexistent-user");
+  expect(avatarResponse.status()).toBe(401);
+
   await page.goto("/today");
   await expect(page).toHaveURL(/\/sign-in/);
   await expect(

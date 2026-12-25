@@ -2,11 +2,17 @@ import { eq } from "drizzle-orm";
 import type { NextRequest } from "next/server";
 import { getDb } from "@/db";
 import { userAvatars } from "@/db/schema";
+import { getCurrentUser } from "@/lib/session";
 
 export async function GET(
   request: NextRequest,
   context: { params: Promise<{ userId: string }> }
 ) {
+  const currentUser = await getCurrentUser();
+  if (!currentUser) {
+    return new Response("Unauthorized", { status: 401 });
+  }
+
   const { userId } = await context.params;
   if (!userId || userId.length > 128) {
     return new Response("Not found", { status: 404 });
@@ -36,8 +42,8 @@ export async function GET(
       "Content-Length": String(binary.byteLength),
       "X-Content-Type-Options": "nosniff",
       "Cache-Control": hasVersionParam
-        ? "public, max-age=31536000, immutable"
-        : "public, max-age=60",
+        ? "private, max-age=31536000, immutable"
+        : "private, max-age=60",
     },
   });
 }
