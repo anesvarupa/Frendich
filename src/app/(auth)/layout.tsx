@@ -1,7 +1,41 @@
 import { Sun } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { connection } from "next/server";
+import { Suspense } from "react";
 import { Surface } from "@/components/ui";
+import { getActiveDailyQuestion } from "@/lib/today-data";
+
+async function DailyQuestionPreview() {
+  await connection();
+  const question = await getActiveDailyQuestion();
+
+  return (
+    <Surface tone="forest" radius="feature" className="group overflow-hidden">
+      <div className="relative aspect-[574/330] w-full overflow-hidden">
+        <Image
+          src={question.artworkUrl}
+          alt={`${question.artworkTitle} — ${question.artworkCredit}`}
+          title={`${question.artworkTitle} — ${question.artworkCredit}`}
+          fill
+          priority
+          sizes="(min-width: 1024px) 560px, 100vw"
+          className="fr-art-zoom object-cover object-[center_42%]"
+        />
+      </div>
+
+      <div className="space-y-3 p-7">
+        <p className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-on-dark-muted">
+          <Sun aria-hidden="true" className="h-4 w-4" strokeWidth={1.9} />
+          <span>Today&apos;s question</span>
+        </p>
+        <p className="font-serif text-[34px] leading-[1.12] tracking-[-0.015em] text-on-dark">
+          {question.prompt}
+        </p>
+      </div>
+    </Surface>
+  );
+}
 
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (
@@ -32,28 +66,9 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
         <div className="w-full">{children}</div>
 
         <aside aria-label="Today's question preview" className="hidden lg:block">
-          <Surface tone="forest" radius="feature" className="overflow-hidden">
-            <div className="relative aspect-[574/330] w-full">
-              <Image
-                src="/art/monet-bennecourt.png"
-                alt="Claude Monet, On the Bank of the Seine, Bennecourt (1868)"
-                fill
-                priority
-                sizes="(min-width: 1024px) 560px, 100vw"
-                className="object-cover"
-              />
-            </div>
-
-            <div className="space-y-3 p-7">
-              <p className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.1em] text-on-dark-muted">
-                <Sun aria-hidden="true" className="h-4 w-4" strokeWidth={1.9} />
-                <span>Today&apos;s question</span>
-              </p>
-              <p className="font-serif text-[34px] leading-[1.12] tracking-[-0.015em] text-on-dark">
-                What does your ideal Sunday look like?
-              </p>
-            </div>
-          </Surface>
+          <Suspense fallback={null}>
+            <DailyQuestionPreview />
+          </Suspense>
         </aside>
       </main>
     </div>

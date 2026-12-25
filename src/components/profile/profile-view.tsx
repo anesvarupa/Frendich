@@ -212,22 +212,24 @@ export function ProfileView({
         <RevealItem delay={0.14}>
           <aside className="space-y-3">
             <FriendIdCard friendCode={friendCode} tone="forest" />
-            <CopyFriendIdButton friendCode={friendCode} />
-            <div className="min-h-[20px]">
-              <AnimatePresence initial={false}>
-                {isEditing ? (
-                  <m.p
-                    key="edit-id-note"
-                    initial={{ opacity: 0, y: 4 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -4 }}
-                    transition={{ duration: 0.18, ease: EASE_OUT }}
-                    className="text-[13px] leading-[19px] text-muted"
-                  >
-                    Your sign-in email and friend ID stay the same.
-                  </m.p>
-                ) : null}
-              </AnimatePresence>
+            <div className="space-y-0.5">
+              <CopyFriendIdButton friendCode={friendCode} />
+              <div className="min-h-[20px]">
+                <AnimatePresence initial={false}>
+                  {isEditing ? (
+                    <m.p
+                      key="edit-id-note"
+                      initial={{ opacity: 0, y: 4 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -4 }}
+                      transition={{ duration: 0.18, ease: EASE_OUT }}
+                      className="text-[13px] leading-[19px] text-muted"
+                    >
+                      Your sign-in email and friend ID stay the same.
+                    </m.p>
+                  ) : null}
+                </AnimatePresence>
+              </div>
             </div>
           </aside>
         </RevealItem>
