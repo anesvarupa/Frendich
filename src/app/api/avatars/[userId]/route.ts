@@ -12,6 +12,9 @@ export async function GET(
   if (!currentUser) {
     return new Response("Unauthorized", { status: 401 });
   }
+  if (currentUser.isDemo) {
+    return new Response("Forbidden", { status: 403 });
+  }
 
   const { userId } = await context.params;
   if (!userId || userId.length > 128) {

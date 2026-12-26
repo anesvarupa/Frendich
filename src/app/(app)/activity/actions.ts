@@ -26,6 +26,14 @@ export async function respondToFriendRequestAction(
     redirect("/session-expired");
   }
 
+  if (currentUser.isDemo) {
+    return {
+      status: "error",
+      message:
+        "Demo mode is read-only. Create a free account to accept or decline friend requests.",
+    };
+  }
+
   const parsed = friendRequestDecisionSchema.safeParse({
     friendshipId: String(formData.get("friendshipId") ?? ""),
     decision: String(formData.get("decision") ?? ""),

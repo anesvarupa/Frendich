@@ -53,6 +53,19 @@ export async function updateProfileAction(
   const rawName = String(formData.get("name") ?? "");
   const rawBio = String(formData.get("bio") ?? "");
 
+  if (currentUser.isDemo) {
+    return {
+      status: "save_error",
+      bannerTitle: "Demo mode is read-only",
+      bannerDescription:
+        "Create a free account to edit your profile and save changes.",
+      values: {
+        name: rawName,
+        bio: rawBio,
+      },
+    };
+  }
+
   const parsed = profileUpdateSchema.safeParse({
     name: rawName,
     bio: rawBio,
@@ -114,6 +127,13 @@ export async function uploadAvatarAction(
     redirect("/session-expired");
   }
 
+  if (currentUser.isDemo) {
+    return {
+      ok: false,
+      error: "Demo mode is read-only. Create an account to save a profile photo.",
+    };
+  }
+
   const validation = validateAvatarDataUrl(dataUrl);
   if (!validation.ok) {
     return { ok: false, error: validation.error };
@@ -163,6 +183,13 @@ export async function removeAvatarAction(): Promise<AvatarActionResult> {
   const currentUser = await getCurrentUser();
   if (!currentUser) {
     redirect("/session-expired");
+  }
+
+  if (currentUser.isDemo) {
+    return {
+      ok: false,
+      error: "Demo mode is read-only. Create an account to manage your photo.",
+    };
   }
 
   try {

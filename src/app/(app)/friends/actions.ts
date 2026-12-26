@@ -15,6 +15,7 @@ import {
   normalizeFriendId,
   resolveFriendLookupOutcome,
 } from "@/domain/friend-id";
+import { findDemoPersonByFriendCode } from "@/lib/demo-mode";
 import { classifyFriendshipEdge } from "@/lib/friends-data";
 import { getCurrentUser } from "@/lib/session";
 
@@ -51,6 +52,63 @@ export async function findFriendAction(
 
   if (intent === "reset") {
     return { kind: "idle", input: "" };
+  }
+
+  if (currentUser.isDemo) {
+    if (intent === "send_request") {
+      return {
+        kind: "error",
+        input: "",
+        message:
+          "Demo mode is read-only. Create a free account to send friend requests.",
+      };
+    }
+
+    const rawInput = String(formData.get("friendId") ?? "");
+    const normalized = normalizeFriendId(rawInput);
+    const demoPerson =
+      normalized.length > 0 ? findDemoPersonByFriendCode(normalized) : null;
+
+    const outcome = resolveFriendLookupOutcome({
+      viewerId: currentUser.id,
+      viewerFriendCode: currentUser.friendCode,
+      rawInput,
+      matchedPerson: demoPerson
+        ? {
+            id: demoPerson.id,
+            name: demoPerson.name,
+            friendCode: demoPerson.friendCode,
+            bio: demoPerson.bio,
+          }
+        : null,
+      connection: demoPerson?.connection ?? "none",
+    });
+
+    switch (outcome.kind) {
+      case "incomplete":
+        return { kind: "incomplete", input: rawInput, message: outcome.message };
+      case "own_id":
+        return {
+          kind: "own_id",
+          input: normalized,
+          message: "That's your own ID. Enter your friend's ID.",
+        };
+      case "no_match":
+        return {
+          kind: "no_match",
+          input: normalized,
+          message:
+            "No match. Ask your friend to copy their ID from their profile.",
+        };
+      case "already_friends":
+        return { kind: "already_friends", person: demoPerson! };
+      case "incoming_request":
+        return { kind: "incoming_request", person: demoPerson! };
+      case "outgoing_request":
+        return { kind: "outgoing_request", person: demoPerson! };
+      case "match":
+        return { kind: "match", person: demoPerson! };
+    }
   }
 
   const db = getDb();

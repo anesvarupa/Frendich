@@ -61,6 +61,72 @@ test("unauthenticated visitors redirect to sign-in and invalid forms show Figma 
   await expect(page.getByText("Use at least 8 characters.")).toBeVisible();
 });
 
+test("guest demo mode previews full circle read-only and navbar pill stays accurate after subroute return", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/sign-in");
+
+  await page.getByRole("button", { name: "Explore live demo" }).click();
+  await expect(page).toHaveURL(/\/today/);
+  await expect(page.getByText("Demo mode")).toBeVisible();
+
+  // Unified Today's answers shows both viewer and circle sample answers + daily painting
+  await page.getByRole("link", { name: "View today's answers" }).click();
+  await expect(page).toHaveURL(/\/answers/);
+  await expect(
+    page.getByRole("heading", { name: "Today's answers" })
+  ).toBeVisible();
+  await expect(page.getByText("2 friends answered")).toBeVisible();
+  await expect(page.locator("aside img").first()).toBeVisible();
+
+  // Regression test for stale optimistic navbar pill bug:
+  // /friends -> click Activity in navbar -> Find a friend -> Back to friends -> Friends pill must stay active
+  const primaryNav = page.getByRole("navigation", { name: "Primary" });
+  await primaryNav.getByRole("link", { name: "Friends" }).click();
+  await expect(page).toHaveURL(/\/friends$/);
+  await primaryNav.getByRole("link", { name: "Activity" }).click();
+  await expect(page).toHaveURL(/\/activity$/);
+
+  // Navigate into Find a friend and return via in-page "Back to friends" link
+  await page.goto("/friends/find");
+  await expect(
+    page.getByRole("heading", { name: "Find a friend" })
+  ).toBeVisible();
+  await expect(
+    primaryNav.getByRole("link", { name: "Friends" })
+  ).toHaveAttribute("aria-current", "page");
+
+  // Also test exact lookup against static demo directory without DB reads
+  await page.getByLabel("Friend ID").fill("FR-2W7B4K");
+  await page.getByRole("button", { name: "Find friend" }).click();
+  await expect(page.getByText("Nadija Selimović")).toBeVisible();
+  await page.getByRole("button", { name: "Search again" }).click();
+
+  await page.getByRole("link", { name: "Back to friends" }).click();
+  await expect(page).toHaveURL(/\/friends$/);
+  await expect(
+    primaryNav.getByRole("link", { name: "Friends" })
+  ).toHaveAttribute("aria-current", "page");
+  await expect(
+    primaryNav.getByRole("link", { name: "Friends" })
+  ).toHaveClass(/text-on-dark/);
+  await expect(
+    primaryNav.getByRole("link", { name: "Activity" })
+  ).not.toHaveClass(/text-on-dark/);
+
+  // Verify read-only guard on inline Edit profile in demo mode
+  await primaryNav.getByRole("link", { name: "Profile" }).click();
+  await expect(page).toHaveURL(/\/profile$/);
+  await page.getByRole("button", { name: "Edit profile" }).click();
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByText("Demo mode is read-only")).toBeVisible();
+
+  // Exit demo returns cleanly to Sign in
+  await page.getByRole("button", { name: "Exit demo" }).click();
+  await expect(page).toHaveURL(/\/sign-in/);
+});
+
 test("full two-user Frendich circle journey, profile edit, keyboard focus, and responsive layout", async ({
   browser,
 }) => {

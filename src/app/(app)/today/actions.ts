@@ -33,6 +33,14 @@ export async function submitAnswerAction(
     redirect("/session-expired");
   }
 
+  if (currentUser.isDemo) {
+    return {
+      status: "retry_error",
+      message:
+        "Demo mode is read-only. Create a free account to share your own daily answer.",
+    };
+  }
+
   const questionId = String(formData.get("questionId") ?? "").trim();
   const rawBody = String(formData.get("body") ?? "");
 
