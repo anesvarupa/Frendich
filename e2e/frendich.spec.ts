@@ -100,7 +100,7 @@ test("guest demo mode previews full circle read-only and navbar pill stays accur
   // Also test exact lookup against static demo directory without DB reads
   await page.getByLabel("Friend ID").fill("FR-2W7B4K");
   await page.getByRole("button", { name: "Find friend" }).click();
-  await expect(page.getByText("Nadija Selimović")).toBeVisible();
+  await expect(page.getByText("Nadija", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Search again" }).click();
 
   await page.getByRole("link", { name: "Back to friends" }).click();

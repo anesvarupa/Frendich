@@ -27,7 +27,14 @@ describe("demo-mode dataset", () => {
 
   it("finds sample directory entries by exact Friend ID and returns null for unknown IDs", () => {
     expect(findDemoPersonByFriendCode("FR-4N8T3C")?.name).toBe("Amar");
-    expect(findDemoPersonByFriendCode("FR-8P4D6R")?.name).toBe("Lejla Hadžić");
+    expect(findDemoPersonByFriendCode("FR-8P4D6R")?.name).toBe("Lejla");
     expect(findDemoPersonByFriendCode("FR-000000")).toBeNull();
+  });
+
+  it("uses first-name-only display names in the demo dataset", () => {
+    expect(DEMO_VIEWER.name).not.toContain(" ");
+    for (const person of DEMO_DIRECTORY) {
+      expect(person.name).not.toContain(" ");
+    }
   });
 });

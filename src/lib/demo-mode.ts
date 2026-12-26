@@ -28,7 +28,7 @@ export interface DemoDirectoryPerson {
 
 export const DEMO_VIEWER: DemoUserProfile = {
   id: DEMO_VIEWER_ID,
-  name: "Anes Varupa",
+  name: "Anes",
   email: "guest@frendich.demo",
   friendCode: "FR-7K2M9P",
   bio: "Exploring Frendich in guest demo mode.",
@@ -51,7 +51,7 @@ export const DEMO_DIRECTORY: readonly DemoDirectoryPerson[] = [
   {
     id: "demo_person_lejla",
     friendshipId: "demo_edge_lejla",
-    name: "Lejla Hadžić",
+    name: "Lejla",
     friendCode: "FR-8P4D6R",
     avatarTone: "blush",
     image: null,
@@ -61,7 +61,7 @@ export const DEMO_DIRECTORY: readonly DemoDirectoryPerson[] = [
   {
     id: "demo_person_harun",
     friendshipId: "demo_edge_harun",
-    name: "Harun Bilić",
+    name: "Harun",
     friendCode: "FR-6V9X2W",
     avatarTone: "soft",
     image: null,
@@ -71,7 +71,7 @@ export const DEMO_DIRECTORY: readonly DemoDirectoryPerson[] = [
   {
     id: "demo_person_tarik",
     friendshipId: "demo_edge_tarik",
-    name: "Tarik Kovač",
+    name: "Tarik",
     friendCode: "FR-9M3H5Q",
     avatarTone: "sage",
     image: null,
@@ -81,7 +81,7 @@ export const DEMO_DIRECTORY: readonly DemoDirectoryPerson[] = [
   {
     id: "demo_person_nadija",
     friendshipId: "demo_edge_nadija",
-    name: "Nadija Selimović",
+    name: "Nadija",
     friendCode: "FR-2W7B4K",
     avatarTone: "blush",
     image: null,
