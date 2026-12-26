@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt =
@@ -10,7 +12,32 @@ export const size = {
 
 export const contentType = "image/png";
 
-export default function OpenGraphImage() {
+async function loadFonts() {
+  const fontsDir = path.join(process.cwd(), "src", "app", "_og-fonts");
+  const [manropeBold, dmSansMedium] = await Promise.all([
+    readFile(path.join(fontsDir, "Manrope-ExtraBold.ttf")),
+    readFile(path.join(fontsDir, "DMSans-Medium.ttf")),
+  ]);
+
+  return [
+    {
+      name: "Manrope",
+      data: manropeBold,
+      style: "normal" as const,
+      weight: 800 as const,
+    },
+    {
+      name: "DM Sans",
+      data: dmSansMedium,
+      style: "normal" as const,
+      weight: 500 as const,
+    },
+  ];
+}
+
+export default async function OpenGraphImage() {
+  const fonts = await loadFonts();
+
   return new ImageResponse(
     (
       <div
@@ -21,19 +48,18 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#E3ECE5",
+          background:
+            "linear-gradient(145deg, #EDF4EF 0%, #E3ECE5 55%, #D7E5DA 100%)",
           padding: 64,
-          fontFamily: "system-ui, -apple-system, BlinkMacSystemFont, sans-serif",
           position: "relative",
         }}
       >
-        {/* Subtle inset frame matching Frendich's calm editorial palette */}
         <div
           style={{
             position: "absolute",
             inset: 28,
             borderRadius: 36,
-            border: "2px solid rgba(33, 63, 51, 0.12)",
+            border: "2px solid rgba(63, 102, 83, 0.14)",
             display: "flex",
           }}
         />
@@ -46,28 +72,34 @@ export default function OpenGraphImage() {
             gap: 28,
           }}
         >
+          {/* Matching Manrope lowercase f. badge in Frendich's accent green */}
           <div
             style={{
-              width: 96,
-              height: 96,
-              borderRadius: 24,
-              backgroundColor: "#213F33",
-              color: "#FFFDF2",
+              width: 104,
+              height: 104,
+              borderRadius: 28,
+              background: "linear-gradient(160deg, #4B7862 0%, #3F6653 100%)",
+              boxShadow: "0 14px 32px rgba(63, 102, 83, 0.24)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: 60,
+              fontFamily: "Manrope",
               fontWeight: 800,
-              letterSpacing: "-0.04em",
+              fontSize: 66,
+              lineHeight: 1,
+              letterSpacing: "-0.05em",
+              paddingBottom: 4,
             }}
           >
-            F
+            <span style={{ color: "#FAF9F5" }}>f</span>
+            <span style={{ color: "#F5E6AB", marginLeft: 1 }}>.</span>
           </div>
 
           <div
             style={{
-              fontSize: 108,
+              fontFamily: "Manrope",
               fontWeight: 800,
+              fontSize: 108,
               color: "#1D3028",
               letterSpacing: "-0.055em",
               lineHeight: 1,
@@ -80,9 +112,10 @@ export default function OpenGraphImage() {
 
         <div
           style={{
-            marginTop: 28,
-            fontSize: 30,
+            marginTop: 30,
+            fontFamily: "DM Sans",
             fontWeight: 500,
+            fontSize: 30,
             color: "#3F6653",
             letterSpacing: "-0.01em",
             display: "flex",
@@ -94,6 +127,7 @@ export default function OpenGraphImage() {
     ),
     {
       ...size,
+      fonts,
     }
   );
 }
