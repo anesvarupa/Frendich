@@ -6,6 +6,7 @@
 
 <p>
   <a href="https://github.com/anesvarupa/Frendich/actions/workflows/ci.yml"><img src="https://github.com/anesvarupa/Frendich/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <img src="https://img.shields.io/badge/License-Portfolio%20%26%20Educational-213F33?style=flat&labelColor=FAF9F5" alt="License: Portfolio & Educational" />
   <a href="https://github.com/anesvarupa/Frendich/stargazers"><img src="https://img.shields.io/github/stars/anesvarupa/Frendich?style=flat&color=213F33&labelColor=FAF9F5" alt="GitHub stars" /></a>
   <a href="https://github.com/anesvarupa/Frendich/commits/main"><img src="https://img.shields.io/github/last-commit/anesvarupa/Frendich?style=flat&color=3F6653&labelColor=FAF9F5" alt="Last commit" /></a>
   <img src="https://img.shields.io/github/repo-size/anesvarupa/Frendich?style=flat&color=3F6653&labelColor=FAF9F5" alt="Repo size" />
@@ -21,7 +22,7 @@
 
 <br />
 
-<img src="docs/screenshots/today-desktop.png" alt="Frendich Today screen with daily question and Van Gogh painting" width="100%" />
+<img src="docs/screenshots/today-desktop.png" alt="Frendich Today screen with daily question, Van Gogh painting, circle preview, and friend requests" width="82%" />
 
 </div>
 
@@ -51,19 +52,21 @@ Most social apps turn into noisy feeds full of strangers, likes, and algorithms.
       <p align="center"><sub><strong>Today's answers</strong> · your answer and circle answers together</sub></p>
     </td>
     <td width="50%">
+      <img src="docs/screenshots/activity-desktop.png" alt="Activity screen with incoming friend request and circle overview" width="100%" />
+      <p align="center"><sub><strong>Activity</strong> · accept or decline incoming requests</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/profile-desktop.png" alt="Profile screen with inline edit option and permanent Friend ID card" width="100%" />
+      <p align="center"><sub><strong>Profile</strong> · inline editing, circular photo cropper, permanent ID</sub></p>
+    </td>
+    <td width="50%">
       <img src="docs/screenshots/sign-in-desktop.png" alt="Sign in screen with live daily question preview and Explore live demo button" width="100%" />
       <p align="center"><sub><strong>Sign in</strong> · live daily preview and one-click guest demo</sub></p>
     </td>
   </tr>
 </table>
-
-<details>
-<summary><strong>More screens (Profile &amp; Friend ID)</strong></summary>
-<br />
-<div align="center">
-  <img src="docs/screenshots/profile-desktop.png" alt="Profile screen with inline edit option and permanent Friend ID card" width="90%" />
-</div>
-</details>
 
 ---
 
@@ -142,8 +145,15 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Artwork credits
 
-All 14 daily landscape paintings under `public/art/` are public-domain (CC0) works from the **Art Institute of Chicago** (Claude Monet, *On the Bank of the Seine, Bennecourt*) and the **Cleveland Museum of Art Open Access Collection** (Monet, Sisley, Pissarro, Morisot, Cézanne, Van Gogh, Corot, Boudin, and Daubigny).
+All 14 daily landscape paintings bundled in `public/art/` are public-domain (CC0) museum works:
+
+| Collection | Works included | License |
+|---|---|---|
+| [The Art Institute of Chicago](https://www.artic.edu/open-access/public-domain-images) | Claude Monet (*On the Bank of the Seine, Bennecourt*, 1868) | CC0 Public Domain |
+| [The Cleveland Museum of Art](https://www.clevelandart.org/open-access) | Monet, Sisley, Pissarro, Morisot, Cézanne, Van Gogh, Corot, Boudin, Daubigny | CC0 Public Domain |
 
 ---
 
-<p align="center">Built by <a href="https://github.com/anesvarupa">Anes Varupa</a></p>
+<p align="center">
+  Built by <a href="https://github.com/anesvarupa">Anes Varupa</a> · Portfolio &amp; educational project
+</p>
