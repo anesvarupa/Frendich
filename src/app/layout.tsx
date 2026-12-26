@@ -24,7 +24,22 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+function resolveMetadataBase(): URL {
+  const configured = process.env.BETTER_AUTH_URL?.trim();
+  const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
+  const fallback = productionHost
+    ? `https://${productionHost}`
+    : "https://frendich.vercel.app";
+
+  try {
+    return new URL(configured || fallback);
+  } catch {
+    return new URL("https://frendich.vercel.app");
+  }
+}
+
 export const metadata: Metadata = {
+  metadataBase: resolveMetadataBase(),
   title: "Frendich",
   description: "One daily question, shared privately with your circle of friends.",
   openGraph: {
@@ -32,6 +47,13 @@ export const metadata: Metadata = {
     description:
       "One daily question, shared privately with your circle of friends.",
     type: "website",
+    siteName: "Frendich",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Frendich",
+    description:
+      "One daily question, shared privately with your circle of friends.",
   },
 };
 
