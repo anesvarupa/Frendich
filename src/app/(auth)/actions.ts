@@ -1,10 +1,11 @@
 "use server";
 
 import { APIError } from "better-auth/api";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { registerSchema, signInSchema } from "@/domain/auth";
 import { getAuth } from "@/lib/auth";
+import { DEMO_COOKIE_NAME } from "@/lib/demo-mode";
 
 export interface SignInFormState {
   status: "idle" | "error";
@@ -32,6 +33,11 @@ export interface RegisterFormState {
     name: string;
     email: string;
   };
+}
+
+async function clearDemoCookie() {
+  const cookieStore = await cookies();
+  cookieStore.delete(DEMO_COOKIE_NAME);
 }
 
 export async function signInAction(
@@ -75,6 +81,7 @@ export async function signInAction(
     };
   }
 
+  await clearDemoCookie();
   redirect("/today");
 }
 
@@ -131,10 +138,39 @@ export async function registerAction(
     };
   }
 
+  await clearDemoCookie();
   redirect("/welcome");
 }
 
+export async function enterDemoModeAction(): Promise<void> {
+  const cookieStore = await cookies();
+  cookieStore.set(DEMO_COOKIE_NAME, "1", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 60 * 60 * 24,
+  });
+  redirect("/today");
+}
+
+export async function exitDemoModeAction(): Promise<void> {
+  await clearDemoCookie();
+  redirect("/sign-in");
+}
+
+export async function exitDemoToRegisterAction(): Promise<void> {
+  await clearDemoCookie();
+  redirect("/register");
+}
+
 export async function signOutAction(): Promise<void> {
+  const cookieStore = await cookies();
+  if (cookieStore.get(DEMO_COOKIE_NAME)?.value === "1") {
+    cookieStore.delete(DEMO_COOKIE_NAME);
+    redirect("/sign-in");
+  }
+
   await getAuth().api.signOut({
     headers: await headers(),
   });

@@ -3,6 +3,7 @@ import type { AvatarTone } from "@/components/ui/avatar";
 import { getDb } from "@/db";
 import { friendships, user as userTable, type FriendshipRow } from "@/db/schema";
 import type { ExistingConnectionState } from "@/domain/friend-id";
+import { DEMO_DIRECTORY, isDemoUserId } from "@/lib/demo-mode";
 
 export interface FriendPersonItem {
   id: string;
@@ -50,6 +51,39 @@ export function extractAcceptedFriendIds(
 export async function getFriendsPageData(
   viewerId: string
 ): Promise<FriendsPageData> {
+  if (isDemoUserId(viewerId)) {
+    const toItem = (person: (typeof DEMO_DIRECTORY)[number]): FriendPersonItem => ({
+      id: person.id,
+      friendshipId: person.friendshipId,
+      name: person.name,
+      friendCode: person.friendCode,
+      avatarTone: person.avatarTone,
+      image: person.image,
+      bio: person.bio,
+    });
+
+    const byName = (a: FriendPersonItem, b: FriendPersonItem) =>
+      a.name.localeCompare(b.name, "bs");
+
+    return {
+      acceptedFriends: DEMO_DIRECTORY.filter(
+        (p) => p.connection === "accepted"
+      )
+        .map(toItem)
+        .sort(byName),
+      outgoingRequests: DEMO_DIRECTORY.filter(
+        (p) => p.connection === "outgoing_pending"
+      )
+        .map(toItem)
+        .sort(byName),
+      incomingRequests: DEMO_DIRECTORY.filter(
+        (p) => p.connection === "incoming_pending"
+      )
+        .map(toItem)
+        .sort(byName),
+    };
+  }
+
   const db = getDb();
 
   const edges = await db

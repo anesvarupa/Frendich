@@ -8,6 +8,12 @@ import {
   user as userTable,
   type DailyQuestionRow,
 } from "@/db/schema";
+import {
+  DEMO_DIRECTORY,
+  DEMO_SAMPLE_ANSWERS,
+  getDemoSampleTimestamps,
+  isDemoUserId,
+} from "@/lib/demo-mode";
 
 export const APP_TIMEZONE = "Europe/Sarajevo";
 
@@ -198,9 +204,50 @@ export async function getActiveDailyQuestion(
 export async function getTodayDashboardData(
   userId: string
 ): Promise<TodayDashboardData> {
-  const db = getDb();
   const now = new Date();
   const question = await getActiveDailyQuestion(now);
+
+  if (isDemoUserId(userId)) {
+    const timestamps = getDemoSampleTimestamps(now);
+    const accepted = DEMO_DIRECTORY.filter((p) => p.connection === "accepted");
+    const incoming = DEMO_DIRECTORY.filter(
+      (p) => p.connection === "incoming_pending"
+    );
+    const amar = accepted[0];
+    const harun = incoming[0];
+
+    return {
+      question,
+      myAnswer: {
+        id: "demo_answer_viewer",
+        body: DEMO_SAMPLE_ANSWERS.viewer,
+        createdAt: timestamps.viewerAnswerAt,
+      },
+      friendCount: accepted.length,
+      latestCircleAnswer: amar
+        ? {
+            id: "demo_answer_amar",
+            authorName: amar.name,
+            authorTone: amar.avatarTone,
+            authorImage: amar.image,
+            body: DEMO_SAMPLE_ANSWERS.amar,
+            createdAt: timestamps.amarAnswerAt,
+          }
+        : null,
+      pendingRequest: harun
+        ? {
+            friendshipId: harun.friendshipId,
+            requesterName: harun.name,
+            requesterTone: harun.avatarTone,
+            requesterImage: harun.image,
+          }
+        : null,
+      pendingRequestCount: incoming.length,
+      formattedDate: formatSarajevoDateLabel(now),
+    };
+  }
+
+  const db = getDb();
 
   const [myAnswerRows, userFriendships] = await Promise.all([
     db

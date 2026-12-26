@@ -40,20 +40,21 @@ export function AppNavigation({
   userImage = null,
 }: AppNavigationProps) {
   const pathname = usePathname();
-  // Optimistic target keeps the pill gliding immediately on click until pathname catches up.
-  const [optimisticNav, setOptimisticNav] = useState<{
-    href: string;
-    fromPathname: string;
-  } | null>(null);
+  // Track optimistic click target and clear it immediately as soon as pathname changes
+  // so returning to an earlier route via in-page links never resurrects a stale tab.
+  const [trackedPathname, setTrackedPathname] = useState(pathname);
+  const [optimisticHref, setOptimisticHref] = useState<string | null>(null);
 
-  const activePathname =
-    optimisticNav && optimisticNav.fromPathname === pathname
-      ? optimisticNav.href
-      : pathname;
+  if (trackedPathname !== pathname) {
+    setTrackedPathname(pathname);
+    setOptimisticHref(null);
+  }
+
+  const activePathname = optimisticHref ?? pathname;
 
   function handleNavClick(href: string) {
     if (!isNavItemActive(pathname, href)) {
-      setOptimisticNav({ href, fromPathname: pathname });
+      setOptimisticHref(href);
     }
   }
 

@@ -7,6 +7,12 @@ import {
   user as userTable,
   type FriendshipRow,
 } from "@/db/schema";
+import {
+  DEMO_DIRECTORY,
+  DEMO_SAMPLE_ANSWERS,
+  getDemoSampleTimestamps,
+  isDemoUserId,
+} from "@/lib/demo-mode";
 import { extractAcceptedFriendIds } from "@/lib/friends-data";
 import {
   formatSarajevoDateLabel,
@@ -55,9 +61,54 @@ export function filterVisibleCircleAnswers<T extends { authorId: string }>(
 export async function getCircleAnswersPageData(
   viewerId: string
 ): Promise<CircleAnswersPageData> {
-  const db = getDb();
   const now = new Date();
   const question = await getActiveDailyQuestion(now);
+
+  if (isDemoUserId(viewerId)) {
+    const timestamps = getDemoSampleTimestamps(now);
+    const amar = DEMO_DIRECTORY.find((p) => p.id === "demo_person_amar");
+    const lejla = DEMO_DIRECTORY.find((p) => p.id === "demo_person_lejla");
+    const demoEntries: FriendAnswerEntry[] = [];
+
+    if (amar) {
+      demoEntries.push({
+        id: "demo_answer_amar",
+        authorId: amar.id,
+        authorName: amar.name,
+        authorTone: amar.avatarTone,
+        authorImage: amar.image,
+        body: DEMO_SAMPLE_ANSWERS.amar,
+        createdAt: timestamps.amarAnswerAt,
+      });
+    }
+
+    if (lejla) {
+      demoEntries.push({
+        id: "demo_answer_lejla",
+        authorId: lejla.id,
+        authorName: lejla.name,
+        authorTone: lejla.avatarTone,
+        authorImage: lejla.image,
+        body: DEMO_SAMPLE_ANSWERS.lejla,
+        createdAt: timestamps.lejlaAnswerAt,
+      });
+    }
+
+    return {
+      question,
+      formattedDate: formatSarajevoDateLabel(now),
+      friendCount: demoEntries.length,
+      myAnswer: {
+        id: "demo_answer_viewer",
+        body: DEMO_SAMPLE_ANSWERS.viewer,
+        createdAt: timestamps.viewerAnswerAt,
+      },
+      hasOwnAnswer: true,
+      entries: demoEntries,
+    };
+  }
+
+  const db = getDb();
 
   const [edges, ownAnswerRows] = await Promise.all([
     db

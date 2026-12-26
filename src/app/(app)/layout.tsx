@@ -1,5 +1,6 @@
 import { Suspense, type ReactNode } from "react";
 import { AppNavigation } from "@/components/layout/app-navigation";
+import { DemoBanner } from "@/components/layout/demo-banner";
 import { PageTransition } from "@/components/motion/page-transition";
 import { getFirstName } from "@/domain/auth";
 import { requireCurrentUser } from "@/lib/session";
@@ -9,6 +10,8 @@ async function AuthenticatedAppShell({ children }: { children: ReactNode }) {
 
   return (
     <>
+      {currentUser.isDemo ? <DemoBanner /> : null}
+
       <AppNavigation
         userName={getFirstName(currentUser.name)}
         userFullName={currentUser.name}

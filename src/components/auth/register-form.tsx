@@ -1,9 +1,10 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Eye } from "lucide-react";
 import Link from "next/link";
 import { useActionState } from "react";
 import {
+  enterDemoModeAction,
   registerAction,
   type RegisterFormState,
 } from "@/app/(auth)/actions";
@@ -86,6 +87,27 @@ export function RegisterForm() {
           </Button>
         </div>
       </form>
+
+      <div className="space-y-4">
+        <div className="relative flex items-center py-1">
+          <div className="flex-1 border-t border-line" />
+          <span className="px-3 text-[12px] font-medium uppercase tracking-[0.08em] text-muted">
+            or
+          </span>
+          <div className="flex-1 border-t border-line" />
+        </div>
+
+        <form action={enterDemoModeAction}>
+          <Button
+            type="submit"
+            variant="secondary"
+            leadingIcon={<Eye className="h-4 w-4" strokeWidth={1.9} />}
+            className="w-full"
+          >
+            Explore live demo
+          </Button>
+        </form>
+      </div>
 
       <p className="text-[14px] text-muted">
         Already have an account?{" "}

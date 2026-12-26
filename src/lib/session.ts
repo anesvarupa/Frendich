@@ -1,10 +1,11 @@
 import { eq } from "drizzle-orm";
 import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
+import type { AvatarTone } from "@/components/ui/avatar";
 import { getDb } from "@/db";
 import { user as userTable } from "@/db/schema";
-import type { AvatarTone } from "@/components/ui/avatar";
 import { getAuth } from "@/lib/auth";
+import { DEMO_COOKIE_NAME, DEMO_VIEWER } from "@/lib/demo-mode";
 
 export interface AuthenticatedUser {
   id: string;
@@ -14,6 +15,7 @@ export interface AuthenticatedUser {
   bio: string | null;
   avatarTone: AvatarTone;
   image: string | null;
+  isDemo?: boolean;
 }
 
 const SESSION_COOKIE_NAMES = [
@@ -23,7 +25,9 @@ const SESSION_COOKIE_NAMES = [
 
 export async function hasSessionCookie(): Promise<boolean> {
   const cookieStore = await cookies();
-  return SESSION_COOKIE_NAMES.some((name) => Boolean(cookieStore.get(name)?.value));
+  return SESSION_COOKIE_NAMES.some((name) =>
+    Boolean(cookieStore.get(name)?.value)
+  );
 }
 
 export async function getCurrentUser(): Promise<AuthenticatedUser | null> {
@@ -32,38 +36,41 @@ export async function getCurrentUser(): Promise<AuthenticatedUser | null> {
     headers: requestHeaders,
   });
 
-  if (!sessionResult?.user?.id) {
-    return null;
+  if (sessionResult?.user?.id) {
+    const rows = await getDb()
+      .select({
+        id: userTable.id,
+        name: userTable.name,
+        email: userTable.email,
+        friendCode: userTable.friendCode,
+        bio: userTable.bio,
+        avatarTone: userTable.avatarTone,
+        image: userTable.image,
+      })
+      .from(userTable)
+      .where(eq(userTable.id, sessionResult.user.id))
+      .limit(1);
+
+    const row = rows[0];
+    if (row) {
+      return {
+        id: row.id,
+        name: row.name,
+        email: row.email,
+        friendCode: row.friendCode,
+        bio: row.bio,
+        avatarTone: row.avatarTone,
+        image: row.image,
+      };
+    }
   }
 
-  const rows = await getDb()
-    .select({
-      id: userTable.id,
-      name: userTable.name,
-      email: userTable.email,
-      friendCode: userTable.friendCode,
-      bio: userTable.bio,
-      avatarTone: userTable.avatarTone,
-      image: userTable.image,
-    })
-    .from(userTable)
-    .where(eq(userTable.id, sessionResult.user.id))
-    .limit(1);
-
-  const row = rows[0];
-  if (!row) {
-    return null;
+  const cookieStore = await cookies();
+  if (cookieStore.get(DEMO_COOKIE_NAME)?.value === "1") {
+    return DEMO_VIEWER;
   }
 
-  return {
-    id: row.id,
-    name: row.name,
-    email: row.email,
-    friendCode: row.friendCode,
-    bio: row.bio,
-    avatarTone: row.avatarTone,
-    image: row.image,
-  };
+  return null;
 }
 
 export async function requireCurrentUser(): Promise<AuthenticatedUser> {
