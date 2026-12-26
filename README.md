@@ -5,6 +5,7 @@
 <p><strong>One daily question, shared only with your friends.</strong></p>
 
 <p>
+  <a href="https://frendich.vercel.app"><img src="https://img.shields.io/badge/Live_Demo-frendich.vercel.app-213F33?style=flat&logo=vercel&logoColor=FAF9F5&labelColor=1D3028" alt="Live Demo" /></a>
   <a href="https://github.com/anesvarupa/Frendich/actions/workflows/ci.yml"><img src="https://github.com/anesvarupa/Frendich/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/License-Portfolio%20%26%20Educational-213F33?style=flat&labelColor=FAF9F5" alt="License: Portfolio & Educational" />
   <a href="https://github.com/anesvarupa/Frendich/stargazers"><img src="https://img.shields.io/github/stars/anesvarupa/Frendich?style=flat&color=213F33&labelColor=FAF9F5" alt="GitHub stars" /></a>
@@ -30,7 +31,7 @@
 
 Most social apps turn into noisy feeds full of strangers, likes, and algorithms. Frendich strips that down to a quiet daily prompt for a small circle of real friends. Every user gets a permanent `FR-XXXXXX` Friend ID, there is no public directory, and answers stay strictly inside your accepted circle.
 
-> **Want to look around first?** Hit **Explore live demo** on the sign-in page to browse the app with sample friends and today's real question, no account needed.
+> **Try it live:** Visit [frendich.vercel.app](https://frendich.vercel.app) and hit **Explore live demo** on the sign-in page to browse with sample friends and today's real question, no account needed.
 
 ---
 
