@@ -7,7 +7,7 @@
 <p>
   <a href="https://frendich.vercel.app"><img src="https://img.shields.io/badge/Live_Demo-frendich.vercel.app-213F33?style=flat&logo=vercel&logoColor=FAF9F5&labelColor=1D3028" alt="Live Demo" /></a>
   <a href="https://github.com/anesvarupa/Frendich/actions/workflows/ci.yml"><img src="https://github.com/anesvarupa/Frendich/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/License-Portfolio%20%26%20Educational-213F33?style=flat&labelColor=FAF9F5" alt="License: Portfolio & Educational" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Portfolio%20%26%20Educational-213F33?style=flat&labelColor=FAF9F5" alt="License: Portfolio & Educational" /></a>
   <a href="https://github.com/anesvarupa/Frendich/stargazers"><img src="https://img.shields.io/github/stars/anesvarupa/Frendich?style=flat&color=213F33&labelColor=FAF9F5" alt="GitHub stars" /></a>
   <a href="https://github.com/anesvarupa/Frendich/commits/main"><img src="https://img.shields.io/github/last-commit/anesvarupa/Frendich?style=flat&color=3F6653&labelColor=FAF9F5" alt="Last commit" /></a>
   <img src="https://img.shields.io/github/repo-size/anesvarupa/Frendich?style=flat&color=3F6653&labelColor=FAF9F5" alt="Repo size" />
