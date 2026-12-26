@@ -1,97 +1,113 @@
-# frendich.
+<div align="center">
 
-One daily question, shared privately with a small circle of friends.
+<h1>frendich.</h1>
 
-Frendich is a full-stack web application built with **Next.js 16 (App Router)**, **strict TypeScript**, **Neon PostgreSQL**, **Drizzle ORM**, and **Better Auth**. There are no public feeds, follower counts, or searchable directories — every user gets a permanent `FR-XXXXXX` Friend ID and shares one daily answer only with accepted friends.
+<p><strong>One daily question, shared only with your friends.</strong></p>
 
-> **Try without signing up:** Click **Explore live demo** on the sign-in screen to preview the full app in an isolated, read-only guest mode backed by sample circle data and today's real daily question.
+<p>
+  <a href="https://github.com/anesvarupa/Frendich/actions/workflows/ci.yml"><img src="https://github.com/anesvarupa/Frendich/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
+  <a href="https://github.com/anesvarupa/Frendich/stargazers"><img src="https://img.shields.io/github/stars/anesvarupa/Frendich?style=flat&color=213F33&labelColor=FAF9F5" alt="GitHub stars" /></a>
+  <a href="https://github.com/anesvarupa/Frendich/commits/main"><img src="https://img.shields.io/github/last-commit/anesvarupa/Frendich?style=flat&color=3F6653&labelColor=FAF9F5" alt="Last commit" /></a>
+  <img src="https://img.shields.io/github/repo-size/anesvarupa/Frendich?style=flat&color=3F6653&labelColor=FAF9F5" alt="Repo size" />
+</p>
 
----
+<p>
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#screens">Screens</a> ·
+  <a href="#stack">Stack</a> ·
+  <a href="#run-locally">Run locally</a> ·
+  <a href="#artwork-credits">Artwork credits</a>
+</p>
 
-## Core Features
+<br />
 
-- **Daily question & rotating paintings:** 100 curated prompts paired with 14 bundled CC0 Impressionist landscapes that rotate daily at `00:00 Europe/Sarajevo`, shown consistently across Today, Today's answers, Write an answer, and the auth screens.
-- **Unified Today's answers:** View your own daily answer and your friends' answers together on one screen alongside the day's painted question card.
-- **Private circle by exact Friend ID:** Each account receives a permanent `FR-XXXXXX` code (omitting visually ambiguous `0`, `1`, `I`, `L`, `O`). Exact ID lookup handles all states explicitly (`incomplete`, `own_id`, `no_match`, `match`, `already_friends`, `incoming_request`, `outgoing_request`).
-- **Incoming requests & strict authorization:** Friendships enforce an order-independent `pair_key` unique constraint in PostgreSQL so duplicate edges cannot exist, and accept/decline mutations verify `addressee_id = current_user.id` in both domain logic and SQL.
-- **Inline animated profile & custom circular avatar cropper:** Edit your display name, bio, and profile photo directly on `/profile` without reloading the page. Photos are cropped interactively in a circular drag-and-zoom dialog, encoded to `256×256` WebP on the client, and validated by binary magic bytes on the server.
-- **Isolated guest demo mode:** An `HttpOnly` demo cookie previews the complete interface (Today, Today's answers, Friends, Find a friend, Activity, Profile) without creating database rows or exposing real user data.
-- **Responsive & accessible:** Built desktop-first with a refined mobile layout, keyboard focus indicators, `prefers-reduced-motion` support, and verified zero horizontal overflow across `320 / 360 / 390 / 768 / 1440 px`.
+<img src="docs/screenshots/today-desktop.png" alt="Frendich Today screen with daily question and Van Gogh painting" width="100%" />
 
----
+</div>
 
-## Architecture & Stack Trade-offs
+<br />
 
-| Layer | Choice | Why & Trade-off |
-|---|---|---|
-| Framework | **Next.js 16** (App Router, Cache Components / PPR, React Compiler) | Server Components keep database queries off the client and Partial Prerendering streams auth-gated content cleanly inside `<Suspense>` boundaries. Requires explicit dynamic boundaries (`headers()` / `connection()`) around request-time data. |
-| Language | **TypeScript** (`strict: true`, `noUncheckedIndexedAccess: true`) | Catches array/lookup nullability and exhaustive state-machine mismatches at compile time (e.g., all 7 Find-a-Friend outcomes). |
-| Database & ORM | **Neon Serverless PostgreSQL + Drizzle ORM** | SQL-first schema (`src/db/schema.ts`) with real database constraints (`uniqueIndex`, `check`, `ON DELETE CASCADE`) and zero ORM magic. |
-| Authentication | **Better Auth** (Drizzle adapter, `scrypt`, `HttpOnly` cookies) | Self-hosted auth inside our own Postgres tables (`user`, `session`, `account`, `verification`) with a `databaseHooks.user.create.before` hook that allocates a collision-free `FR-XXXXXX` code atomically on signup. |
-| Avatar Storage | **`user_avatars` table + `GET /api/avatars/[userId]`** | Stores validated `256×256` WebP bytes (~12–25 KB) in a dedicated table and keeps only a short cache-busted URL (`/api/avatars/<id>?v=<ts>`) in `user.image` so session cookies stay tiny and local/Vercel deployments work at zero extra storage cost. Easy to swap behind the same route to Vercel Blob or R2 if user volume grows. |
-| Motion & Styling | **Tailwind CSS v4 + Motion (`LazyMotion`)** | Design tokens mapped directly from Figma in `src/app/globals.css`; animations use spring/ease-out transitions and respect `prefers-reduced-motion`. |
+Most social apps turn into noisy feeds full of strangers, likes, and algorithms. Frendich strips that down to a quiet daily prompt for a small circle of real friends. Every user gets a permanent `FR-XXXXXX` Friend ID, there is no public directory, and answers stay strictly inside your accepted circle.
 
-### Request & Privacy Data Flow
-
-```text
-Browser (Client Component / Form)
-  -> Next.js Server Action (reads HttpOnly session cookie via Better Auth)
-    -> Domain validation (Zod / Unicode length / Friend ID / binary magic bytes)
-      -> Drizzle ORM parameterized SQL -> Neon PostgreSQL
-        -> revalidatePath() -> Server Component re-renders circle-scoped data
-```
-
-- **Circle privacy:** `getCircleAnswersPageData` queries only answers where `answers.user_id` is in the viewer's `accepted` friendships (covered by unit tests in `src/lib/answers-data.test.ts` and two-user E2E tests in `e2e/frendich.spec.ts`).
-- **Security hardening:** Authenticated + `private`-cached `/api/avatars/[userId]` (`401` for anonymous, `403` for demo sessions), production rate limiting in Better Auth, generic sign-in errors, and HTTP security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`) in `next.config.ts`.
+> **Want to look around first?** Hit **Explore live demo** on the sign-in page to browse the app with sample friends and today's real question, no account needed.
 
 ---
 
-## Project Structure
+## How it works
 
-```text
-src/
-  app/
-    (auth)/         # Sign in, Register, Welcome (permanent ID), Session expired
-    (app)/          # Authenticated shell: Today, Write, Answers, Friends, Find, Activity, Profile
-    api/
-      auth/         # Better Auth route handler
-      avatars/      # Authenticated binary avatar endpoint
-  components/       # UI primitives, layout navigation, motion, and feature components
-  db/               # Drizzle schema, Neon client, 100-question / 14-artwork catalog, idempotent seed
-  domain/           # Pure business rules & tests (answers, auth, Friend IDs, profile, avatars, crop math)
-  lib/              # Server data loaders, session helper, demo mode dataset, env validation
-drizzle/            # Generated SQL migrations
-e2e/                # Playwright end-to-end & responsive viewport verification
-public/art/         # 14 bundled CC0 Impressionist landscape paintings
-```
+1. **Sign up (or open the live demo).** New accounts automatically receive a permanent `FR-XXXXXX` Friend ID.
+2. **Add friends by exact ID.** Share your code privately. Requests only connect two people once accepted in **Activity**.
+3. **Answer once a day.** A new question and public-domain landscape painting rotate in at midnight (`Europe/Sarajevo`).
+4. **Read your circle together.** **Today's answers** puts your answer and your friends' answers side by side with the day's painting.
 
 ---
 
-## Verification & Testing
+## Screens
 
-- **Unit tests (Vitest):** `69` tests across `18` files covering Unicode answer limits, Friend ID formatting & lookup states, friendship authorization, circle privacy filtering, avatar binary magic-byte validation, crop geometry, demo mode isolation, and seed integrity.
-- **End-to-end tests (Playwright):** `3` automated browser suites running against a real production `next start` server and Neon database:
-  1. Unauthenticated redirects, `401` private avatar guard, and form validation states.
-  2. Guest Demo Mode walkthrough, static Friend ID lookup, read-only guards, and navbar pill regression check.
-  3. Full two-user journey (`Harun` & `Lejla`): registration, Friend ID exchange, pre-acceptance answer privacy, request acceptance, unified Today's answers, inline Profile edit, interactive circular avatar crop/upload/removal, keyboard navigation, and zero-overflow responsive checks across `320 / 360 / 390 / 768 / 1440 px`.
-- **CI (`.github/workflows/ci.yml`):** Runs `typecheck`, `lint`, `test`, and `build` on pushes and pull requests.
+<table>
+  <tr>
+    <td width="50%">
+      <img src="docs/screenshots/answers-desktop.png" alt="Today's answers screen showing your answer and friends' answers" width="100%" />
+      <p align="center"><sub><strong>Today's answers</strong> · your answer and circle answers together</sub></p>
+    </td>
+    <td width="50%">
+      <img src="docs/screenshots/sign-in-desktop.png" alt="Sign in screen with live daily question preview and Explore live demo button" width="100%" />
+      <p align="center"><sub><strong>Sign in</strong> · live daily preview and one-click guest demo</sub></p>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>More screens (Profile &amp; Friend ID)</strong></summary>
+<br />
+<div align="center">
+  <img src="docs/screenshots/profile-desktop.png" alt="Profile screen with inline edit option and permanent Friend ID card" width="90%" />
+</div>
+</details>
 
 ---
 
-## Local Setup
+## Stack
 
-### Prerequisites
-- Node.js `22+`
-- A PostgreSQL database (configured for [Neon](https://neon.tech))
+<p>
+  <img src="https://img.shields.io/badge/Next.js_16-1D3028?style=flat&logo=nextdotjs&logoColor=FAF9F5" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/TypeScript-213F33?style=flat&logo=typescript&logoColor=FAF9F5" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS_v4-3F6653?style=flat&logo=tailwindcss&logoColor=FAF9F5" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/Neon_PostgreSQL-213F33?style=flat&logo=postgresql&logoColor=FAF9F5" alt="Neon PostgreSQL" />
+  <img src="https://img.shields.io/badge/Drizzle_ORM-3F6653?style=flat&logo=drizzle&logoColor=FAF9F5" alt="Drizzle ORM" />
+  <img src="https://img.shields.io/badge/Better_Auth-1D3028?style=flat&logo=betterauth&logoColor=FAF9F5" alt="Better Auth" />
+  <img src="https://img.shields.io/badge/Vitest-3F6653?style=flat&logo=vitest&logoColor=FAF9F5" alt="Vitest" />
+  <img src="https://img.shields.io/badge/Playwright-213F33?style=flat&logo=playwright&logoColor=FAF9F5" alt="Playwright" />
+</p>
 
-### 1. Install dependencies & configure environment
+| Area | Built with |
+|---|---|
+| Frontend & routing | Next.js 16 App Router (Partial Prerendering, React Compiler), strict TypeScript, Tailwind CSS v4, Motion |
+| Database | Neon Serverless PostgreSQL + Drizzle ORM (`drizzle/` SQL migrations) |
+| Auth & sessions | Better Auth (`scrypt` passwords, `HttpOnly` cookies, automatic `FR-XXXXXX` code hook on signup) |
+| Testing & CI | 69 Vitest unit tests, 3 Playwright E2E journeys (`320px` to `1440px`), GitHub Actions |
+
+### A few engineering choices worth noting
+
+- **Database-enforced privacy:** Friendships store an order-independent `pair_key` unique constraint so duplicate edges can't happen. Accepting or declining checks `addressee_id` in SQL, and `/answers` only queries users with an `accepted` friendship.
+- **Custom avatar cropping without external storage keys:** Uploaded photos are cropped in a circular drag-and-zoom dialog to `256×256` WebP, checked via binary magic bytes on the server, stored in a dedicated `user_avatars` table (keeping session cookies tiny), and served through `/api/avatars/[userId]` behind session auth with `private` cache headers.
+- **Read-only guest demo mode:** Uses an `HttpOnly` cookie and static sample profiles paired with today's live prompt. Every write action and private avatar request is blocked for demo sessions so visitors can explore freely without touching Postgres.
+
+---
+
+## Run locally
+
+### 1. Clone and install
 
 ```bash
+git clone https://github.com/anesvarupa/Frendich.git
+cd Frendich
 npm install
-cp .env.example .env.local
 ```
 
-Set the three required variables in `.env.local`:
+### 2. Add environment variables
+
+Copy `.env.example` to `.env.local` and fill in your Neon database URL and a random 32+ character secret:
 
 ```env
 DATABASE_URL="postgresql://user:password@host/dbname?sslmode=require"
@@ -99,42 +115,35 @@ BETTER_AUTH_SECRET="replace-with-a-32-plus-character-random-secret"
 BETTER_AUTH_URL="http://localhost:3000"
 ```
 
-### 2. Apply migrations & seed the daily question library
+### 3. Migrate, seed, and start
 
 ```bash
 npm run db:migrate
 npm run db:seed
-```
-
-### 3. Run locally
-
-```bash
 npm run dev
 ```
 
-Or run a production build locally:
+Open [http://localhost:3000](http://localhost:3000).
 
-```bash
-npm run build
-npm start
-```
+### Scripts
 
-### Useful scripts
-
-```bash
-npm run typecheck   # Strict TypeScript check (tsc --noEmit)
-npm run lint        # ESLint
-npm test            # Vitest unit tests
-npm run test:e2e    # Playwright E2E suite (boots isolated next start on port 3100)
-npm run db:generate # Generate new Drizzle SQL migrations
-npm run db:migrate  # Apply migrations to Postgres
-npm run db:seed     # Idempotently seed the 100 daily questions
-```
+| Command | What it runs |
+|---|---|
+| `npm run dev` | Next.js dev server (Turbopack) |
+| `npm run build && npm start` | Production build and local server |
+| `npm run typecheck` | Strict TypeScript check (`tsc --noEmit`) |
+| `npm run lint` | ESLint |
+| `npm test` | 69 Vitest unit tests |
+| `npm run test:e2e` | 3 Playwright E2E suites against a local production build |
+| `npm run db:migrate` | Apply Drizzle migrations to Postgres |
+| `npm run db:seed` | Idempotently seed the 100 daily questions |
 
 ---
 
-## Artwork Attribution
+## Artwork credits
 
-All daily landscape paintings bundled in `public/art/` are public-domain (CC0) works from:
-- **The Art Institute of Chicago** (Claude Monet, *On the Bank of the Seine, Bennecourt*, 1868)
-- **The Cleveland Museum of Art Open Access Collection** (works by Claude Monet, Alfred Sisley, Camille Pissarro, Berthe Morisot, Paul Cézanne, Vincent van Gogh, Jean Baptiste Camille Corot, Eugène Boudin, and Charles François Daubigny)
+All 14 daily landscape paintings under `public/art/` are public-domain (CC0) works from the **Art Institute of Chicago** (Claude Monet, *On the Bank of the Seine, Bennecourt*) and the **Cleveland Museum of Art Open Access Collection** (Monet, Sisley, Pissarro, Morisot, Cézanne, Van Gogh, Corot, Boudin, and Daubigny).
+
+---
+
+<p align="center">Built by <a href="https://github.com/anesvarupa">Anes Varupa</a></p>
